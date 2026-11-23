@@ -1,6 +1,6 @@
 import tkinter as tk
 class ConfirmationButton(tk.Frame):
-    def __init__(self, parent, text, command):
+    def __init__(self, parent: tk.Frame, text: str, command: ):
         super().__init__(parent)
 
         self.confirm_button = tk.Button(
