@@ -4,12 +4,13 @@ from tkinter import font as tkfont
 # Pages
 from view.pages.login import Login
 from view.pages.menu_principal import MenuPrincipal
+from view.pages.historique import Historique
 
 from typing import TYPE_CHECKING 
 if TYPE_CHECKING:
     from controller import Controller
 
-PAGES: tuple[tk.Frame, ...] = (Login,MenuPrincipal)
+PAGES: tuple[type[tk.Frame], ...] = (Login,MenuPrincipal,Historique)
 
 class View(tk.Tk):
     controller: Controller
