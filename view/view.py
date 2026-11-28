@@ -4,20 +4,21 @@ from tkinter import font as tkfont
 # Pages
 from view.pages.login import Login
 from view.pages.menu_principal import MenuPrincipal
+from view.pages.historique import Historique
 
 from typing import TYPE_CHECKING 
 if TYPE_CHECKING:
     from controller import Controller
 
-PAGES: tuple[tk.Frame, ...] = (Login,MenuPrincipal)
+PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Historique)
 
 class View(tk.Tk):
     controller: Controller
     container: tk.Frame
     frames: dict[str, tk.Frame]
 
-    def __init__(self, controller: Controller, *args, **kwargs):
-        tk.Tk.__init__(self, *args, **kwargs)
+    def __init__(self, controller: Controller):
+        tk.Tk.__init__(self)
         
         self.controller = controller
 
@@ -44,9 +45,10 @@ class View(tk.Tk):
         self.set_frames(PAGES)
         self.show_frame(PAGES[0].__name__)
 
-    def set_frames(self, frames: tuple[tk.Frame, ...]):
+    def set_frames(self, frames: tuple[type[tk.Frame], ...]):
         for F in frames:
             page_name = F.__name__
+            # pyrefly: ignore[unexpected-keyword]
             frame = F(parent=self.container, controller=self.controller)
             self.frames[page_name] = frame
 
