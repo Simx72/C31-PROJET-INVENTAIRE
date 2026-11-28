@@ -1,3 +1,4 @@
+from model.database import Table
 from model.model import Model
 from view.view import View
 
@@ -23,8 +24,14 @@ class Controller:
         # return
         return is_valid 
 
-    def get_client_list(self):
-        return  self.model.get_client_list()
+    def get_client_list(self) -> Table:
+        return  self.model.db.clients
+
+    def get_equipements_list(self) -> Table:
+        return  self.model.db.items
+
+    def get_historique(self) -> Table:
+        return  self.model.db.logs
 
 if __name__ == "__main__":
     print("Error: Don't run this file directly!\nInstead, run:    python main.py")
