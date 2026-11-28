@@ -13,13 +13,15 @@ class Controller:
         # Start app        
         self.view.mainloop()
     
-    def handle_connection(self, username: str, password: str) -> None:
-        # valid credentials
-        valid = self.model.validate_credentials(username, password)
-        print("login was valid ? ", valid)
+    def handle_connection(self, username: str, password: str) -> bool:
+        # validate credentials
+        is_valid = self.model.validate_credentials(username, password)
+        print("login was valid ? ", is_valid)
         # change page
-        if valid:
+        if is_valid:
             self.view.show_frame("MenuPrincipal")
+        # return
+        return is_valid 
 
     def get_client_list(self):
         return  self.model.get_client_list()
