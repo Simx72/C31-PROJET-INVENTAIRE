@@ -1,11 +1,35 @@
+
+# from model.usager import Usager
+# # from database import Db
+# from model.database import Db
+# import controller as controller
+#
+#
+# class Model():
+#     db: Db
+#     def __init__(self):
+#         self.db = Db()
+#         self.usager = Usager(self, controller.controller.usager)
+
+#from database import Db
+from model.database import Db
+from model.usager import Usager
+# import controller as c
+import controller as c
+
 from model.usager import Usager
 from model.database import Db
 from model.usager import Usager
 
+
 class Model():
     db: Db
+    DataPersonnel: DataPersonnel
     def __init__(self):
         self.db = Db()
+
+        self.usager = Usager(self, self.usager)
+
         # Add admin user if no users
         if len(self.db.users) == 0:
             self.db.users.insert_row({ "username": "admin", "password": "0000" })
@@ -41,3 +65,4 @@ class Model():
             if user["username"] == username and user["password"] == password:
                 return True
         return False
+
