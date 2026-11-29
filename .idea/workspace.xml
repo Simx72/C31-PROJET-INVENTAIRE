@@ -5,10 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="cc58891e-fcb4-439c-9f41-bbe793d1cbe6" name="Changes" comment="database: FIX! Logic wasnt working">
-      <change afterPath="$PROJECT_DIR$/model/verifier_si_exployer.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/view/pages/historique.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Client.txt" beforeDir="false" afterPath="$PROJECT_DIR$/Client.txt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/model/read_Personnel_and_Client_files.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/read_Personnel_and_Client_files.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/model/verifier_si_exployer.py" beforeDir="false" afterPath="$PROJECT_DIR$/model/verifier_si_exployer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,61 +40,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0000000000025935" />
-      <entry key="S60" value="1.0000033891085103" />
-      <entry key="M2" value="1.0066747721809302" />
-      <entry key="M5" value="2.1564073538204807" />
-      <entry key="M10" value="10.893825444296652" />
-      <entry key="M15" value="27.793860280006218" />
-      <entry key="M30" value="110.272980730367" />
-      <entry key="H1" value="313.3234500552501" />
-      <entry key="H2" value="684.5425490550598" />
-      <entry key="H4" value="1209.7238969061013" />
-      <entry key="D1" value="2454.5777512222735" />
-      <entry key="W1" value="2868.9249774576774" />
+      <entry key="MS100" value="2.0668826047220934" />
+      <entry key="MS500" value="4.366777019733833" />
+      <entry key="S2" value="8.065040092936758" />
+      <entry key="S5" value="11.272694212444453" />
+      <entry key="S10" value="14.747226183219523" />
+      <entry key="S30" value="24.143818496611875" />
+      <entry key="S60" value="34.0551344869995" />
+      <entry key="M2" value="52.12384481961601" />
+      <entry key="M5" value="81.21484594519366" />
+      <entry key="M10" value="97.84716731855951" />
+      <entry key="M15" value="105.18249780841477" />
+      <entry key="M30" value="129.23718789776325" />
+      <entry key="H1" value="240.1893891015061" />
+      <entry key="H2" value="549.149377480494" />
+      <entry key="H4" value="1079.1237595728549" />
+      <entry key="D1" value="2481.686244539827" />
+      <entry key="W1" value="2973.1623139266558" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.829390092869395E-210" />
-      <entry key="S5" value="2.2778388138775585E-84" />
-      <entry key="S10" value="1.5266469081381764E-42" />
-      <entry key="S30" value="1.6493467598559734E-14" />
-      <entry key="S60" value="2.743083410665049E-7" />
-      <entry key="M2" value="0.0015563222237084844" />
-      <entry key="M5" value="0.3624270343045142" />
-      <entry key="M10" value="2.534578838650421" />
-      <entry key="M15" value="5.171309742863791" />
-      <entry key="M30" value="12.484405563246915" />
-      <entry key="H1" value="28.274164605589" />
-      <entry key="H2" value="60.986139463123884" />
-      <entry key="H4" value="106.54122511003047" />
-      <entry key="D1" value="202.1355384129961" />
-      <entry key="W1" value="231.49050881356987" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="5.086735871935081E-187" />
+      <entry key="S30" value="1.1434368035492764E-62" />
+      <entry key="S60" value="2.283963247594438E-31" />
+      <entry key="M2" value="1.4201184436390457E-15" />
+      <entry key="M5" value="5.537460034183048E-6" />
+      <entry key="M10" value="0.009907197354198415" />
+      <entry key="M15" value="0.1283208490164334" />
+      <entry key="M30" value="1.966600771123769" />
+      <entry key="H1" value="11.221836848735125" />
+      <entry key="H2" value="38.42096129332348" />
+      <entry key="H4" value="84.56413842887241" />
+      <entry key="D1" value="194.50051964254237" />
+      <entry key="W1" value="230.22068684519644" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.5689402922785565E-177" />
-      <entry key="S5" value="2.031993227868521E-71" />
-      <entry key="S10" value="6.297353335508916E-36" />
-      <entry key="S30" value="4.241764417934109E-12" />
-      <entry key="S60" value="4.929571508662415E-6" />
-      <entry key="M2" value="0.009320433588556878" />
-      <entry key="M5" value="1.579988410338434" />
-      <entry key="M10" value="12.664466330183423" />
-      <entry key="M15" value="32.33795036117929" />
-      <entry key="M30" value="122.34991652566221" />
-      <entry key="H1" value="341.3462720077791" />
-      <entry key="H2" value="745.3738942594875" />
-      <entry key="H4" value="1316.170921383428" />
-      <entry key="D1" value="2656.691973951506" />
-      <entry key="W1" value="3100.412195294316" />
+      <entry key="MS100" value="2.016025077673623" />
+      <entry key="MS500" value="4.345666423374231" />
+      <entry key="S2" value="8.051306896323954" />
+      <entry key="S5" value="11.263818012753697" />
+      <entry key="S10" value="14.74113167730777" />
+      <entry key="S30" value="24.140157265115334" />
+      <entry key="S60" value="34.05176028787823" />
+      <entry key="M2" value="52.120632634339515" />
+      <entry key="M5" value="81.21263687012383" />
+      <entry key="M10" value="97.85273917344368" />
+      <entry key="M15" value="105.29428950016467" />
+      <entry key="M30" value="131.13908352232096" />
+      <entry key="H1" value="251.31120070753613" />
+      <entry key="H2" value="587.4726822153573" />
+      <entry key="H4" value="1163.6130597569845" />
+      <entry key="D1" value="2676.1662420230714" />
+      <entry key="W1" value="3203.3797261870004" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -121,7 +122,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "login__personnel__point__txt",
+    "git-widget-placeholder": "historique",
     "last_opened_file_path": "C:/Users/mlussier/Desktop/C31-PROJET-INVENTAIRE/view/pages",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
@@ -139,7 +140,7 @@
       <recent name="C:\Users\mlussier\Desktop\C31-PROJET-INVENTAIRE\model" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.controller">
+  <component name="RunManager" selected="Python.liste_clients">
     <configuration name="controller" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="C31-PROJET-INVENTAIRE" />
       <option name="ENV_FILES" value="" />
@@ -165,6 +166,31 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <configuration name="liste_clients" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/view/pages" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <module name="" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/view/pages/liste_clients.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
     <configuration name="login" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="C31-PROJET-INVENTAIRE" />
       <option name="ENV_FILES" value="" />
@@ -182,31 +208,6 @@
       <option name="RUN_TOOL" value="" />
       <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/view/pages/login.py" />
-      <option name="PARAMETERS" value="" />
-      <option name="SHOW_COMMAND_LINE" value="false" />
-      <option name="EMULATE_TERMINAL" value="false" />
-      <option name="MODULE_MODE" value="false" />
-      <option name="REDIRECT_INPUT" value="false" />
-      <option name="INPUT_FILE" value="" />
-      <method v="2" />
-    </configuration>
-    <configuration name="menu" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="C31-PROJET-INVENTAIRE" />
-      <option name="ENV_FILES" value="" />
-      <option name="INTERPRETER_OPTIONS" value="" />
-      <option name="PARENT_ENVS" value="true" />
-      <envs>
-        <env name="PYTHONUNBUFFERED" value="1" />
-      </envs>
-      <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/view/pages" />
-      <option name="IS_MODULE_SDK" value="true" />
-      <option name="ADD_CONTENT_ROOTS" value="true" />
-      <option name="ADD_SOURCE_ROOTS" value="true" />
-      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-      <option name="RUN_TOOL" value="" />
-      <option name="RUN_AS_SCRIPT" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/view/pages/menu.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -267,11 +268,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Python.liste_clients" />
         <item itemvalue="Python.controller" />
         <item itemvalue="Python.verifier_si_exployer" />
         <item itemvalue="Python.read_Personnel_and_Client_files" />
         <item itemvalue="Python.login" />
-        <item itemvalue="Python.menu" />
       </list>
     </recent_temporary>
   </component>
@@ -294,7 +295,8 @@
       <workItem from="1795135669556" duration="3235000" />
       <workItem from="1795201411818" duration="8695000" />
       <workItem from="1795349159167" duration="7748000" />
-      <workItem from="1795437968863" duration="20475000" />
+      <workItem from="1795437968863" duration="26281000" />
+      <workItem from="1795964341964" duration="328000" />
     </task>
     <task id="LOCAL-00001" summary="login: interface_initial">
       <option name="closed" value="true" />
@@ -351,7 +353,7 @@
     <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$verifier_si_exployer.coverage" NAME="verifier_si_exployer Coverage Results" MODIFIED="1795455229949" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/model" />
     <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$data_personnel.coverage" NAME="data_personnel Coverage Results" MODIFIED="1795201918507" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/model" />
     <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$database.coverage" NAME="database Coverage Results" MODIFIED="1795349296677" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/model" />
-    <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$controller.coverage" NAME="controller Coverage Results" MODIFIED="1795460679203" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$controller.coverage" NAME="controller Coverage Results" MODIFIED="1795462936588" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$menu.coverage" NAME="menu Coverage Results" MODIFIED="1795440750393" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/view/pages" />
     <SUITE FILE_PATH="coverage/C31_PROJET_INVENTAIRE$data_liste_client.coverage" NAME="data_liste_client Coverage Results" MODIFIED="1795351744180" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/model" />
   </component>

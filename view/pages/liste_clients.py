@@ -13,8 +13,10 @@ class Liste_client(tk.Frame):
     # INSCIRPTION
 
     # titre
-    self.label_titre = tk.Label(parent, text="Liste des clients", font=("Arial", 16, "bold"))
+    self.label_titre = tk.Label(parent, text="Historique", font=("Arial", 16, "bold"))
     self.label_titre.pack(pady=(0, 15))
+
+
 
 
 
