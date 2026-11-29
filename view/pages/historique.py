@@ -1,74 +1,43 @@
 import tkinter as tk
-
-
 class Historique(tk.Frame):
-  def __init__(self, parent, input=None): #aucun input de fait au depart
+  def __init__(self, parent):
     tk.Frame.__init__(self, parent)
 
-    self.input = input
-    # self.on_login_submit = None
-    # self.pack(padx=20, pady=20)
+    #A TERMINER (a voir si besoin)
+
+
+    #self.label = tk.Label(self, text="Bonjourr. C'est le Login")
+    #self.label.pack()
+    #self.pack()
+
+    # INSCIRPTION
 
     # titre
-    self.label_titre = tk.Label(self, text="Connexion", font=("Arial", 16, "bold"))
+    self.label_titre = tk.Label(parent, text="Historique", font=("Arial", 16, "bold"))
     self.label_titre.pack(pady=(0, 15))
 
-    # prenom
-    self.label_prenom = tk.Label(parent, text="Prenom")
-    self.label_prenom.pack()
-    self.champ_prenom = tk.Entry(parent, width=25)
-    self.champ_prenom.pack(pady=(0, 8))
+    # titre des classes
+    # la ligne x
+    ligne_titles = tk.Frame(parent)
+    ligne_titles.pack(fill="x", padx=100, pady=(10, 8))
 
-    # nom
-    self.label_nom = tk.Label(parent, text="Nom")
-    self.label_nom.pack()
-    self.champ_nom = tk.Entry(parent, width=25)
-    self.champ_nom.pack(pady=(0, 8))
+    self.label_nom = tk.Label(ligne_titles, text="Date", font=("Arial", 16))
+    self.label_nom.pack(side="left", padx=15, pady=(0, 20))
 
-    # courriel (a terminer (nip ou courriel))
-    self.label_courriel = tk.Label(parent, text="Courriel")
-    self.label_courriel.pack()
-    self.champ_courriel = tk.Entry(parent, width=25)
-    self.champ_courriel.pack(pady=(0, 4))
+    self.label_nom = tk.Label(ligne_titles, text="Nom", font=("Arial", 16))
+    self.label_nom.pack(side="left", padx=60, pady=(0, 20))
 
-    # matricule (a terminer (nip ou courriel))
-    self.label_matricule = tk.Label(parent, text="Matricule")
-    self.label_matricule.pack()
-    self.champ_matricule = tk.Entry(parent, width=25)
-    self.champ_matricule.pack(pady=(0, 8))
+    self.label_equipement = tk.Label(ligne_titles, text="Equipement", font=("Arial", 16))
+    self.label_equipement.pack(side="left", padx=20, pady=(0, 20))
 
-    # mot de passe1 (a terminer (if-else)(si les 2 sont correcte) (a voir si besoin d'inscirption ou de harcoder le mot_de_pase))
-    self.label_mdp1 = tk.Label(parent, text="Mot de passe")
-    self.label_mdp1.pack()
-    self.champ_mdp1 = tk.Entry(parent, width=25, show="*")
-    self.champ_mdp1.pack(pady=(0, 15))
 
-    self.bouton_connexion = tk.Button(parent, text="Connexion", command=self.connexion)
-    self.bouton_connexion.pack(fill="x", ipady=4)
 
-  def connexion(self):
-    self.prenom = self.champ_prenom.get().strip()
-    self.nom = self.champ_nom.get().strip()
-    self.courriel = self.champ_courriel.get().strip()
-    self.matricule = self.champ_matricule.get().strip()
-    self.mot_de_passe1 = self.champ_mdp1.get().strip()
 
-    # s'il s'inscit, met les inputs dans usager (sinon sont en air)
-    if (self.input != None):
-      self.input(self.prenom, self.nom, self.courriel, self.matricule, self.mot_de_passe1)
 
-  # MÉTHODE GET
-  def get_prenom(self):
-    return self.prenom
+# tests
+if __name__ == "__main__":
+  root = tk.Tk()
+  root.geometry("600x400")
+  page = Historique(root)
 
-  def get_nom(self):
-    return self.champ_nom.get().strip()
-
-  def get_courriel(self):
-    return self.champ_courriel.get().strip()
-
-  def get_matricule(self):
-    return self.champ_matricule.get().strip()
-
-  def get_mot_de_passe1(self):
-    return self.champ_mdp1.get().strip()
+  tk.mainloop()
