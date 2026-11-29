@@ -97,8 +97,9 @@ class Db:
         # create tables
         self.users   = Table(datadir, "users.csv",   { "username", "password" })
         self.logs    = Table(datadir, "logs.csv",    { "type", "user", "client", "details" })
-        self.items   = Table(datadir, "items.csv",   { "id", "name", "category", "conditions", "borrow_status" })
-        self.clients = Table(datadir, "clients.csv", { "name", "status" """ (staff or student) """, "borrowed_items" })
+        self.items   = Table(datadir, "items.csv",   { "id", "name", "category", "conditions", "borrow_status", "borrower" })
+        self.clients = Table(datadir, "clients.csv", { "name", "status" })
+        #                                                      "status": "staff" or "student"
 
     @staticmethod
     def _get_datadir() -> Path:

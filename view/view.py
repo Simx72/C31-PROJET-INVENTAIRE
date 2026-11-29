@@ -1,3 +1,4 @@
+from view.pages.emprunteurs import Emprunteurs
 import tkinter as tk
 from tkinter import font as tkfont
 
@@ -10,7 +11,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from controller import Controller
 
-PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Historique)
+PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Historique, Emprunteurs)
 
 class View(tk.Tk):
     controller: Controller
