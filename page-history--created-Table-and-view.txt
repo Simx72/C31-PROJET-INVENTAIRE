@@ -1,0 +1,251 @@
+######VIEW
+#########################
+from tkinter import Label
+import tkinter as tk
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from controller import Controller
+
+
+class Historique(tk.Frame):
+    def __init__(self, parent: tk.Tk, controller: Controller):
+        tk.Frame.__init__(self, parent)
+        self.controller = controller
+
+        # titre
+        self.label_titre = tk.Label(self, text="Historique", font=("Arial", 20, "bold"))
+        self.label_titre.pack(pady=(20, 10))
+
+        # table
+        self.table = tk.Frame(self)
+        self.table.pack(fill="x")
+        self.table.columnconfigure(0, pad=40)
+        self.table.columnconfigure(1, pad=40)
+        self.table.columnconfigure(2, pad=40)
+        self.table.rowconfigure(0, pad=20)
+
+        self.update_data()
+
+    def clear_table(self):
+        # Iterate through every widget inside the frame
+        for widget in self.table.winfo_children():
+            widget.destroy()  # deleting widget
+
+    def update_data(self):
+        print("Updating data of " + Historique.__name__)
+        if __name__ == "__main__":
+            print("Using test data")
+            history = [
+                {'return_Date': '10 janvier 2030', 'name': 'Apple bottom jeans', 'equipment': 'caméra_Cannon'},
+                {'return_Date': '32 décembre 2026', 'name': 'Boots with the furr', 'equipment': 'ecran_LG'}
+            ]
+        else:
+            history = self.controller.get_hisotyr_list()
+        self.clear_table()
+        # create headers
+        #Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
+        Label(self.table, text="Date de retour", font=("Arial", 16, "bold")).grid(row=0, column=1)
+        Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=2)
+        Label(self.table, text="Equipement", font=("Arial", 16, "bold")).grid(row=0, column=3)
+        # add rows
+        for i, historique in enumerate(history):
+            # uuid = historique["uuid"]
+            # uuid_formatted = emprunteur["uuid"]
+            return_date = historique["return_Date"]
+            name = historique["name"]
+            equipment = historique["equipment"]
+            #status = "Étudiant" if historique["status"] == "student" else "Employé"
+            print(f"Setting: '{return_date}' {name}, {equipment}")
+            self.table.rowconfigure(i + 1, pad=10)
+#            Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
+            Label(self.table, text=return_date, font=("Arial", 16, "")).grid(row=i + 1, column=1)
+            Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=2)
+            Label(self.table, text=equipment, font=("Arial", 16, "")).grid(row=i + 1, column=3)
+
+
+# tests
+if __name__ == "__main__":
+    root = tk.Tk()
+    root.geometry("1200x800")
+    # pyrefly: ignore[bad-argument-type]
+    page = Historique(root, None)
+    page.pack()
+    tk.mainloop()
+###################
+
+#####MODEL
+############################
+from model import conf
+import sys
+from pathlib import Path
+from typing import Any, Generator
+from uuid import uuid4, UUID
+import csv
+
+class Table:
+    path: Path
+    fields: set[str]
+    rows: dict[UUID, dict[str, str]]
+
+    def __init__(self, datadir: Path, filename: str, fields: set[str]):
+        self.path = datadir / filename
+        if "uuid" in fields:
+            raise ValueError("Table fields must not contain \"uuid\". It is automatically added")
+        self.fields = {"uuid"} | fields
+        self.rows = dict()
+        if self.path.exists():
+            self.read_from_file()
+        else:
+            self.write_to_file()
+    
+    def insert_row(self, values: dict[str, str]) -> str:
+        # errors
+        user_fields = self.fields.difference({"uuid"});
+        invalid = set(values.keys()).difference(user_fields)
+        if len(invalid) > 0:
+            raise ValueError(f"Invalid fields provided: {invalid}")
+        missing = user_fields.difference(values.keys())
+        if len(missing) > 0:
+            raise ValueError(f"Missing fields: {missing}")
+        # save new record
+        uuid = uuid4()
+        self.rows[uuid] = values | { "uuid": str(uuid) }
+        self.write_to_file()
+        return str(uuid)
+    
+    def get_row_by_uuid(self, uuid: str) -> dict[str, str]:
+        return self.rows[UUID(uuid)]
+    
+    def get_all_rows(self) -> list[dict[str, str]]:
+        self.read_from_file()
+        # pyrefly: ignore[bad-return]
+        return self.rows.values()
+    
+    def __iter__(self) -> Generator[dict[str, str], Any, Any]:
+        for row in self.get_all_rows():
+            yield row
+    
+    def __len__(self) -> int:
+        return len(self.rows)
+    
+    def get_rows_by(self, field: str, value: str) -> list[dict[str, str]]:
+        return [row for row in self.get_all_rows() if row[field] == value]
+    
+    def get_row_by(self, field: str, value: str) -> dict[str, str] | None:
+        matches = self.get_rows_by(field, value)
+        if len(matches) > 0:
+            first_match = matches[0]
+            return first_match
+        else:
+            return None
+
+    def write_to_file(self):
+        with open(self.path, "w", newline="") as file:
+            print("Writing database table ", self.path)
+            writer = csv.DictWriter(file, self.fields)
+            writer.writeheader()
+            writer.writerows(self.rows.values())
+    
+    def read_from_file(self):
+        with open(self.path, "r") as file:
+            print("Reading database table ", self.path)
+            data = csv.DictReader(file)
+            self.rows.clear()
+            for row in data:
+                uuid = UUID(row["uuid"])
+                self.rows[uuid] = { key:value for key, value in row.items() }
+
+    def keys(self) -> tuple[UUID]:
+        # pyrefly: ignore[bad-return]
+        return self.rows.keys()
+
+    def __getitem__(self, key: UUID) -> dict[str, str]:
+        return self.rows[key]
+
+class Db:
+    users: Table
+    logs: Table
+    items: Table
+    clients: Table
+    history: Table
+
+    def __init__(self):
+        # get data dir
+        datadir = Db._create_and_get_datadir()
+        # create tables
+        self.users   = Table(datadir, "users.csv",   { "username", "password" })
+        self.logs    = Table(datadir, "logs.csv",    { "type", "user", "client", "details" })
+        self.items   = Table(datadir, "items.csv",   { "id", "name", "category", "conditions", "borrow_status", "borrower" })
+        self.clients = Table(datadir, "clients.csv", { "name", "status" })
+        self.history = Table(datadir, "history.csv", {"return_Date", "name", "equipment"})
+        #                                                      "status": "staff" or "student"
+
+    @staticmethod
+    def _get_datadir() -> Path:
+        """
+        Code de Stack Overflow
+
+        Returns a parent directory path
+        where persistent application data can be stored.
+
+        # linux: ~/.local/share
+        # macOS: ~/Library/Application Support
+        # windows: C:/Users/<USER>/AppData/Roaming
+        """
+
+        home = Path.home()
+        if sys.platform == "win32":
+            return home / "AppData/Roaming"
+        elif sys.platform == "linux":
+            return home / ".local/share"
+        elif sys.platform == "darwin":
+            return home / "Library/Application Support"
+
+    @staticmethod
+    def _create_and_get_datadir() -> Path:
+        my_datadir = Db._get_datadir() / conf.APP_NAME
+        my_datadir.mkdir(parents=True, exist_ok=True)
+        return my_datadir
+###################################
+
+#########CONTROLLER
+#########################################
+from model.database import Table
+from model.model import Model
+from view.view import View
+
+class Controller:
+    # Properties - hints
+    model: Model
+    view: View
+
+    def __init__(self):
+        # Properties definitions
+        self.model = Model()
+        self.view = View(controller=self)
+        # Start app        
+        self.view.mainloop()
+    
+    def handle_connection(self, username: str, password: str) -> bool:
+        # validate credentials
+        is_valid = self.model.validate_credentials(username, password)
+        print("login was valid ? ", is_valid)
+        # change page
+        if is_valid:
+            self.view.show_frame("MenuPrincipal")
+        # return
+        return is_valid 
+
+    def get_emprunteurs_list(self) -> Table:
+        return  self.model.db.clients
+
+    def get_equipements_list(self) -> Table:
+        return  self.model.db.items
+
+    def get_historique_list(self) -> Table:
+        return  self.model.db.history
+
+if __name__ == "__main__":
+    print("Error: Don't run this file directly!\nInstead, run:    python main.py")
