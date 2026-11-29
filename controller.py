@@ -24,7 +24,7 @@ class Controller:
         # return
         return is_valid 
 
-    def get_client_list(self) -> Table:
+    def get_emprunteurs_list(self) -> Table:
         return  self.model.db.clients
 
     def get_equipements_list(self) -> Table:
