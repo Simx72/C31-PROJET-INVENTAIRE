@@ -7,7 +7,7 @@ if TYPE_CHECKING:
     from controller import Controller
 
 
-class Emprunteurs(tk.Frame):
+class Historique(tk.Frame):
     def __init__(self, parent: tk.Tk, controller: Controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
@@ -32,7 +32,7 @@ class Emprunteurs(tk.Frame):
             widget.destroy()  # deleting widget
 
     def update_data(self):
-        print("Updating data of " + Emprunteurs.__name__)
+        print("Updating data of " + Historique.__name__)
         if __name__ == "__main__":
             print("Using test data")
             emprunteurs = [
@@ -64,6 +64,6 @@ if __name__ == "__main__":
     root = tk.Tk()
     root.geometry("1200x800")
     # pyrefly: ignore[bad-argument-type]
-    page = Emprunteurs(root, None)
+    page = Historique(root, None)
     page.pack()
     tk.mainloop()
