@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from controller import Controller
 
 class AjouterEquipement (tk.Frame):
-    def __init__(self, parent: tk.Tk, controller: Controller):
+    def __init__(self, parent: tk.Tk, controller):
         self.equip_parent = parent
         tk.Frame.__init__(self, parent)
 

@@ -6,7 +6,7 @@ if TYPE_CHECKING:
     from controller import Controller
 
 class Emprunteurs(tk.Frame):
-    def __init__(self, parent: tk.Tk, controller: Controller):
+    def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
 

@@ -5,8 +5,8 @@ if TYPE_CHECKING:
     from controller import Controller
 
 class Login(tk.Frame):
-    controller: Controller
-    def __init__(self, parent: tk.Tk, controller: Controller):
+    #controller: Controller
+    def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
 

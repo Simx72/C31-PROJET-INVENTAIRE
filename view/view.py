@@ -18,11 +18,11 @@ if TYPE_CHECKING:
 PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Equipements, Historique, Emprunteurs, AjouterEquipement, EmprunterEquipement, Retourner)
 
 class View(tk.Tk):
-    controller: Controller
+#    controller: Controller
     container: tk.Frame
     frames: dict[str, tk.Frame]
 
-    def __init__(self, controller: Controller):
+    def __init__(self, controller):
         tk.Tk.__init__(self)
         
         self.controller = controller

@@ -5,7 +5,7 @@ if TYPE_CHECKING:
     from controller import Controller
 
 class MenuPrincipal(tk.Frame):
-    def __init__(self, parent: tk.Frame, controller: Controller):
+    def __init__(self, parent: tk.Frame, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
 

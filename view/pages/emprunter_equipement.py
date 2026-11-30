@@ -13,7 +13,7 @@ class EmprunterEquipement (tk.Frame):
 
     id_equipement: ClassVar[str] = ""
 
-    def __init__(self, parent: tk.Tk, controller: Controller):
+    def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         self.controller = controller
         tk.Frame.__init__(self, parent)
