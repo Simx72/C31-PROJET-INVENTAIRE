@@ -1,6 +1,6 @@
-
 import tkinter as tk
 from tkinter import font as tkfont
+import datetime
 
 # --------- WIDGETS ---------
 
@@ -28,12 +28,7 @@ class CancelButton(tk.Frame):
         )
         self.cancel_button.pack()
 
-
-
 # headers--------------
-
-
-
 
 class Heading1(tk.Frame):
     def __init__(self, parent: tk.Frame, title: str):
@@ -47,14 +42,12 @@ class Heading1(tk.Frame):
         self.subtitle_label = tk.Label(self, text="")
         self.subtitle_label.pack()
 
-
 class Heading2(tk.Frame):
     def __init__(self, parent: tk.Frame, title: str):
         super().__init__(parent)
 
         self.heading2_label = tk.Label(self, text=title)
         self.heading2_label.pack()
-
 
 class Heading3(tk.Frame):
     def __init__(self, parent: tk.Frame, title: str):
@@ -69,7 +62,6 @@ class Heading4(tk.Frame):
 
         self.heading4_label = tk.Label(self, text=title)
         self.heading4_label.pack()
-
 
 class SearchBar(tk.Frame):
     def __init__(self, parent: tk.Frame):
@@ -89,8 +81,8 @@ class SearchBar(tk.Frame):
             text="Rechercher"
         )
         self.search_button.pack()
-# inputs --------------
 
+# inputs --------------
 
 class InputSelect(tk.Frame):
     choice: str
@@ -109,7 +101,6 @@ class InputSelect(tk.Frame):
     
     # ----- inputs 2.0
     
-
 class Input(tk.Frame):
     def __init__(self, input_parent: tk.Frame, input_label: str):
         super().__init__(input_parent)
@@ -119,8 +110,6 @@ class Input(tk.Frame):
 
         self.input_label.grid(row=0, column=0)
         self.input_entry.grid(row=0, column=1)
-
-
 
 # --------- PAGES ----------
 
@@ -224,7 +213,7 @@ class PageHistorique(tk.Frame):
             widget.destroy()  # deleting widget
 
     def update_data(self):
-        print("Updating data of " + Historique.__name__)
+        print("Updating data of " + PageHistorique.__name__)
         if __name__ == "__main__":
             print("Using test data")
             emprunteurs = [
@@ -235,9 +224,9 @@ class PageHistorique(tk.Frame):
             emprunteurs = self.controller.get_emprunteurs_list()
         self.clear_table()
         # create headers
-        Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
-        Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=1)
-        Label(self.table, text="Statut", font=("Arial", 16, "bold")).grid(row=0, column=2)
+        tk.Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
+        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=1)
+        tk.Label(self.table, text="Statut", font=("Arial", 16, "bold")).grid(row=0, column=2)
         # add rows
         for i, emprunteur in enumerate(emprunteurs):
             uuid = emprunteur["uuid"]
@@ -246,9 +235,9 @@ class PageHistorique(tk.Frame):
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
             print(f"Setting: '{name}' {status} ({uuid})")
             self.table.rowconfigure(i + 1, pad=10)
-            Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
-            Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
-            Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
+            tk.Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
+            tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
+            tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
 
 class PageEquipements(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -274,7 +263,7 @@ class PageEquipements(tk.Frame):
             widget.destroy()  # deleting widget
 
     def update_data(self):
-        print("Updating data of " + Equipements.__name__)
+        print("Updating data of " + PageEquipements.__name__)
         equipements = self.controller.get_equipements_list()
         self.clear_table()
         # create headers
@@ -290,7 +279,7 @@ class PageEquipements(tk.Frame):
 
     def make_command(self, uuid: str):
         def le_command():
-            EmprunterEquipement.id_equipement = uuid
+            PageEmprunterEquipement.id_equipement = uuid
             self.controller.view.show_frame("EmprunterEquipement")
         return le_command
 
@@ -319,7 +308,7 @@ class PageEmprunteurs(tk.Frame):
             widget.destroy()  # deleting widget
 
     def update_data(self):
-        print("Updating data of " + Emprunteurs.__name__)
+        print("Updating data of " + PageEmprunteurs.__name__)
         if __name__ == "__main__":
             print("Using test data")
             emprunteurs = [
@@ -330,9 +319,9 @@ class PageEmprunteurs(tk.Frame):
             emprunteurs = self.controller.get_emprunteurs_list()
         self.clear_table()
         # create headers
-        Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
-        Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=1)
-        Label(self.table, text="Statut", font=("Arial", 16, "bold")).grid(row=0, column=2)
+        tk.Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
+        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=1)
+        tk.Label(self.table, text="Statut", font=("Arial", 16, "bold")).grid(row=0, column=2)
         # add rows
         for i, emprunteur in enumerate(emprunteurs):
             uuid = emprunteur["uuid"]
@@ -341,13 +330,13 @@ class PageEmprunteurs(tk.Frame):
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
             # print(f"Setting: '{name}' {status} ({uuid})")
             self.table.rowconfigure(i + 1, pad=10)
-            Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
-            Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
-            Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
+            tk.Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
+            tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
+            tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
         
 class PageEmprunterEquipement (tk.Frame):
 
-    id_equipement: ClassVar[str] = ""
+    id_equipement: str = ""
 
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
@@ -385,9 +374,9 @@ class PageEmprunterEquipement (tk.Frame):
     choix: str = ""
 
     def confirmer(self):
-        print("Confirmation de id: " + EmprunterEquipement.id_equipement)
+        print("Confirmation de id: " + PageEmprunterEquipement.id_equipement)
         equipements = self.controller.get_equipements_list()
-        equipement = equipements.get_row_by_uuid(EmprunterEquipement.id_equipement)
+        equipement = equipements.get_row_by_uuid(PageEmprunterEquipement.id_equipement)
         
         if equipement["available"] == "0":
             self.error_text.set("L'équipement n'est pas disponible")
@@ -397,9 +386,9 @@ class PageEmprunterEquipement (tk.Frame):
             return
 
         self.controller.get_emprunts_list().insert_row({
-            "date": date.today().isoformat(),
+            "date": datetime.datetime.today().isoformat(),
             "borrower_id": self.select_borrower.choice,
-            "item_id": EmprunterEquipement.id_equipement
+            "item_id": PageEmprunterEquipement.id_equipement
         })
         print("Added emprunt")
 
@@ -493,7 +482,18 @@ SECONDARY_PALE = "#f2fae6" # vert
 TRIAD_PALE = "#fdf4e6" # jaune
 
 # --------- VIEW -----------
-PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Equipements, Historique, Emprunteurs, AjouterEquipement, EmprunterEquipement, Retourner)
+
+PAGES: tuple[type[tk.Frame], ...] = (
+    PageLogin,
+    PageMenuPrincipal,
+    PageEquipements,
+    PageHistorique,
+    PageEmprunteurs,
+    PageAjouterEquipement,
+    PageEmprunterEquipement,
+    PageRetourner
+)
+
 class View(tk.Tk):
     container: tk.Frame
     frames: dict[str, tk.Frame]
