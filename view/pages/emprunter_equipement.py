@@ -3,11 +3,14 @@ from view.widgets.headers import Heading1, Heading2, Heading3, SearchBar
 from view.widgets.buttons import ConfirmationButton, CancelButton
 from view.widgets.inputs import Input
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, ClassVar
 if TYPE_CHECKING:
     from controller import Controller
 
 class EmprunterEquipement (tk.Frame):
+
+    id_equipement: ClassVar[str] = ""
+
     def __init__(self, parent: tk.Tk, controller: Controller):
         self.parent = parent
         tk.Frame.__init__(self, parent)
@@ -35,19 +38,14 @@ class EmprunterEquipement (tk.Frame):
         self.status_input = Input(self, "Status : ")
         self.status_input.pack()
 
-        self.search_bar = SearchBar(self)
-        self.search_bar.pack()
-
-        self.date_input = Input(self,"Date de l'emprunt (JJ-MM-AAAA) :")
-        self.date_input.pack()
-
-        confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: print("Confirmé"))
+        confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: self.confirmer())
         confirm_btn.pack()
-        cancel_btn = CancelButton(self, "Annuler", command=lambda: print("Annulé"))
+
+        cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("Equipements"))
         cancel_btn.pack()
-
-
-
+    
+    def confirmer(self):
+        print("Confirmation de id: " + EmprunterEquipement.id_equipement)
 
 # Temporary test window
 if __name__ == "__main__":

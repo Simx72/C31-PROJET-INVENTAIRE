@@ -1,3 +1,4 @@
+from view.pages.equipements import Equipements
 from view.pages.returner import Retourner
 from view.pages.emprunter_equipement import EmprunterEquipement
 from view.pages.ajouter_equipement import AjouterEquipement
@@ -14,7 +15,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from controller import Controller
 
-PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Historique, Emprunteurs, AjouterEquipement, EmprunterEquipement, Retourner)
+PAGES: tuple[type[tk.Frame], ...] = (Login, MenuPrincipal, Equipements, Historique, Emprunteurs, AjouterEquipement, EmprunterEquipement, Retourner)
 
 class View(tk.Tk):
     controller: Controller
