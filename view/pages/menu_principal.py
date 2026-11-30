@@ -15,7 +15,7 @@ class MenuPrincipal(tk.Frame):
         page_buttons: dict[str, str] = {
             "Equipements": "Équipements",
             "Historique": "Historique",
-            "Clients": "Clients",
+            "Emprunteurs": "Emprunteurs",
             "Login": "Déconnexion"
         }
 
