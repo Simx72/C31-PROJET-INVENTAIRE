@@ -1,7 +1,0 @@
-{
-    "python.analysis.typeCheckingMode": "strict",
-    "editor.tabSize": 4,
-    "[python]": {
-        "editor.tabSize": 4
-    }
-}

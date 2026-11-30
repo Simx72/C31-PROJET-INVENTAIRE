@@ -39,4 +39,4 @@ class Controller:
 
 
 if __name__ == "__main__":
-    print("Error: Don't run this file directly!\nInstead, run:    python main.py")
+    controller = Controller()
