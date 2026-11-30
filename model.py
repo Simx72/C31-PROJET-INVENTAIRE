@@ -1,3 +1,10 @@
+from pathlib import Path
+from uuid import UUID, uuid4
+from typing import Generator, Any
+import csv
+import sys
+
+
 # config var
 APP_NAME = "projet-inventaire"
 
@@ -125,7 +132,7 @@ class Db:
 
     @staticmethod
     def _create_and_get_datadir() -> Path:
-        my_datadir = Db._get_datadir() / conf.APP_NAME
+        my_datadir = Db._get_datadir() / APP_NAME
         my_datadir.mkdir(parents=True, exist_ok=True)
         return my_datadir
 
