@@ -1,7 +1,5 @@
-from model.database import Table
-from model.model import Model
-from view.view import View
-
+from model import Model, Table
+from view import View
 
 class Controller:
     # Properties - hints
