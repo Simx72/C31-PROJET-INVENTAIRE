@@ -30,6 +30,9 @@ class Controller:
     def get_equipements_list(self) -> Table:
         return  self.model.db.items
 
+    def get_emprunts_list(self) -> Table:
+        return  self.model.db.borrows
+
     def get_historique(self) -> Table:
         return  self.model.db.logs
 

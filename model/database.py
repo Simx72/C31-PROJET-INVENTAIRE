@@ -97,7 +97,9 @@ class Db:
         # create tables
         self.users   = Table(datadir, "users.csv",   { "username", "password" })
         self.logs    = Table(datadir, "logs.csv",    { "type", "user", "client", "details" })
-        self.items   = Table(datadir, "items.csv",   { "id", "name", "category", "conditions", "borrow_status", "borrower" })
+        self.borrows = Table(datadir, "borrows.csv", { "date", "borrower_id", "item_id" })
+        self.items   = Table(datadir, "items.csv",   { "id", "name", "category", "conditions", "available" })
+        #                                                                                      "available": "1" or "0"
         self.clients = Table(datadir, "clients.csv", { "name", "status" })
         #                                                      "status": "staff" or "student"
 

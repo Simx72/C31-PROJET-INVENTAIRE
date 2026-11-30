@@ -1,3 +1,5 @@
+from view.widgets.input_select import InputSelect
+from datetime import date
 import tkinter as tk
 from view.widgets.headers import Heading1, Heading2, Heading3, SearchBar
 from view.widgets.buttons import ConfirmationButton, CancelButton
@@ -13,6 +15,7 @@ class EmprunterEquipement (tk.Frame):
 
     def __init__(self, parent: tk.Tk, controller: Controller):
         self.parent = parent
+        self.controller = controller
         tk.Frame.__init__(self, parent)
 
         #headings
@@ -25,25 +28,17 @@ class EmprunterEquipement (tk.Frame):
         heading3 = Heading3(self, "Information de l'emprunteur")
         heading3.pack()
 
-        #borrow info
-        self.nom_input = Input(self, "Nom : ")
-        self.nom_input.pack()
+        # CHOICE OF BORROWER
+        emprunteurs = self.controller.get_emprunteurs_list()
+        emprunteurs_dict: dict[str, str] = {}
+        for emprunteur in emprunteurs:
+            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")" 
+        self.select_borrower = InputSelect(self, emprunteurs_dict)
+        self.select_borrower.pack()
 
-        self.prenom_input = Input(self, "Prénom : ")
-        self.prenom_input.pack()
-
-        self.id_input = Input(self, "No. d'identifiant : ")
-        self.id_input.pack()
-
-        # STATUS
-        self.status_frame = tk.Frame(self)
-        self.status_label = tk.Label(self.status_frame)
-        self.status_employe_btn = tk.Button(self.status_frame, bg="#FFFFFF", text="Employé", command=lambda: self.choisir("staff"))
-        self.status_etudiant_btn = tk.Button(self.status_frame, bg="#FFFFFF", text="Étudiant", command=lambda: self.choisir("student"))
-        self.status_label.grid(row=0, column=0)
-        self.status_employe_btn.grid(row=0, column=1)
-        self.status_etudiant_btn.grid(row=0, column=2)
-        self.status_frame.pack()
+        # error
+        self.error_text = tk.StringVar()
+        self.error_label = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
 
         confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: self.confirmer())
         confirm_btn.pack()
@@ -53,20 +48,25 @@ class EmprunterEquipement (tk.Frame):
     
     choix: str = ""
 
-    def choisir(self, type: str):
-        if type == "staff" or type == "student":
-            self.choix = type
-            if type == "staff":
-                self.status_employe_btn.config(bg="#DDDDDD")
-                self.status_etudiant_btn.config(bg="#FFFFFF")
-            else:
-                self.status_employe_btn.config(bg="#FFFFFF")
-                self.status_etudiant_btn.config(bg="#DDDDDD")
-        else:
-            print("Mauvais choix: " + type)
-    
     def confirmer(self):
         print("Confirmation de id: " + EmprunterEquipement.id_equipement)
+        equipements = self.controller.get_equipements_list()
+        equipement = equipements.get_row_by_uuid(EmprunterEquipement.id_equipement)
+        
+        if equipement["available"] == "0":
+            self.error_text.set("L'équipement n'est pas disponible")
+            return
+        if self.select_borrower.choice == "":
+            self.error_text.set("Selectionnez l'emprunteur")
+            return
+
+        self.controller.get_emprunts_list().insert_row({
+            "date": date.today().isoformat(),
+            "borrower_id": self.select_borrower.choice,
+            "item_id": EmprunterEquipement.id_equipement
+        })
+        print("Added emprunt")
+        
 
 # Temporary test window
 if __name__ == "__main__":
