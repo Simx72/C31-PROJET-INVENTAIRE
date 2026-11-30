@@ -14,7 +14,7 @@ class Model():
             self.db.clients.insert_row({ "name": "Test Employé", "status": "staff" })
             self.db.clients.insert_row({ "name": "Test Étudiant", "status": "student" })
         # Add some equipements/items if no equipements
-        if len(self.db.clients) == 0:
+        if len(self.db.items) == 0:
             self.db.items.insert_row({ "id": "EQ_001", "name": "ordinateur_Acer", "category": "computer", "conditions": "good", "borrow_status": "ready", "borrower": "" })
             self.db.items.insert_row({ "id": "EQ_002", "name": "ordinateur_Dell", "category": "computer", "conditions": "good", "borrow_status": "ready", "borrower": "" })
             self.db.items.insert_row({ "id": "EQ_003", "name": "ordinateur_HP", "category": "computer", "conditions": "good", "borrow_status": "ready", "borrower": "" })

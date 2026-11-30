@@ -50,7 +50,7 @@ class Emprunteurs(tk.Frame):
             uuid_formatted = emprunteur["uuid"]
             name = emprunteur["name"]
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
-            print(f"Setting: '{name}' {status} ({uuid})")
+            # print(f"Setting: '{name}' {status} ({uuid})")
             self.table.rowconfigure(i + 1, pad=10)
             Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
             Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
