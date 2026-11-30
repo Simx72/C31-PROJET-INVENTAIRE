@@ -1,6 +1,8 @@
 import tkinter as tk
+
 class ConfirmationButton(tk.Frame):
-    def __init__(self, parent: tk.Frame, text: str, command: ):
+    # pyrefly: ignore[implicit-any-parameter]
+    def __init__(self, parent: tk.Frame, text: str, command ):
         super().__init__(parent)
 
         self.confirm_button = tk.Button(
@@ -11,7 +13,8 @@ class ConfirmationButton(tk.Frame):
         self.confirm_button.pack()
 
 class CancelButton(tk.Frame):
-    def __init__(self, parent, text, command):
+    # pyrefly: ignore[implicit-any-parameter]
+    def __init__(self, parent: tk.Frame, text: str, command ):
         super().__init__(parent)
 
         self.cancel_button = tk.Button(
