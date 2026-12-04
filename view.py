@@ -17,6 +17,22 @@ PRIMARY_PALE = "#eee5f9" # mauve
 SECONDARY_PALE = "#f2fae6" # vert
 TRIAD_PALE = "#fdf4e6" # jaune
 
+# --------- ICONS -----------
+ICON_GOBACK = "↩"
+ICON_OK = "✅"
+ICON_CANCEL = "❌"
+ICON_LOCK = "🔐"
+ICON_BORROW = "📤"
+ICON_RETURN = "📥"
+ICON_SEARCH = "🔍"
+ICON_FILTER = "𜸈"
+ICON_ADD = "✚"
+ICON_REMOVE = "━"
+ICON_FORM = "📝"
+ICON_STOCK = "📦"
+ICON_HISTORY = "📜"
+ICON_CLIENTS = "👥"
+
 # --------- WIDGETS ---------
 
 class ConfirmationButton(tk.Frame):
@@ -131,7 +147,7 @@ class WidgetGoBackButton(tk.Button):
         tk.Button.__init__(
             self, 
             parent,
-            text="↩",
+            text=ICON_GOBACK,
             command=command,
             bg=TRIAD_PALE, fg=TRIAD2,
             font=("Arial", 14, "bold"),
