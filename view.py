@@ -139,7 +139,7 @@ class WidgetGoBackButton(tk.Button):
         )
     
     def autoplace(self):
-        self.place(x=50, y=50, width=50, height=50)
+        self.place(x=10, y=10, width=50, height=50)
 
 
 # --------- PAGES ----------
@@ -173,6 +173,10 @@ class PageHistorique(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
 
         # titre
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
@@ -225,6 +229,10 @@ class PageEquipements(tk.Frame):
         tk.Frame.__init__(self, parent)
         self.controller = controller
 
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
         # titre
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
         self.label_titre.pack(pady=(20, 10))
@@ -268,6 +276,10 @@ class PageEmprunteurs(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
 
         # titre
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
@@ -324,6 +336,10 @@ class PageEmprunterEquipement (tk.Frame):
         self.controller = controller
         tk.Frame.__init__(self, parent)
 
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
         #headings
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
@@ -378,6 +394,10 @@ class PageAjouterEquipement (tk.Frame):
         self.equip_parent = parent
         tk.Frame.__init__(self, parent)
 
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageEquipements"))
+        self.back_btn.autoplace()
+
         #titres
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
@@ -408,6 +428,11 @@ class PageRetourner(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         tk.Frame.__init__(self, parent)
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
 
         #info 
         heading1 = Heading1(self, "Gestion des équipements")
