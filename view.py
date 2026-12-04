@@ -126,6 +126,22 @@ class Input(tk.Frame):
         self.input_label.grid(row=0, column=0)
         self.input_entry.grid(row=0, column=1)
 
+class WidgetGoBackButton(tk.Button):
+    def __init__(self, parent: tk.Frame, command: function):
+        tk.Button.__init__(
+            self, 
+            parent,
+            text="↩",
+            command=command,
+            bg=TRIAD_PALE, fg=TRIAD2,
+            font=("Arial", 14, "bold"),
+            border=2,
+        )
+    
+    def autoplace(self):
+        self.place(x=50, y=50, width=50, height=50)
+
+
 # --------- PAGES ----------
 
 class PageMenuPrincipal(tk.Frame):
