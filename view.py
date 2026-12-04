@@ -2,6 +2,21 @@ import tkinter as tk
 from tkinter import font as tkfont
 import datetime
 
+# --------- COLORS ---------
+# Pour les couleurs, on a utilisé :
+# https://m2.material.io/design/color/the-color-system.html#tools-for-picking-colors
+# Strong
+PRIMARY = "#7e41da"
+SECONDARY = "#9dda41"
+ANALOG1 = "#af07cd"
+ANALOG2 = "#3c48cf"
+TRIAD1 = "#da419d"
+TRIAD2 = "#da7e41"
+# Pale
+PRIMARY_PALE = "#eee5f9" # mauve
+SECONDARY_PALE = "#f2fae6" # vert
+TRIAD_PALE = "#fdf4e6" # jaune
+
 # --------- WIDGETS ---------
 
 class ConfirmationButton(tk.Frame):
@@ -99,7 +114,7 @@ class InputSelect(tk.Frame):
             self.choice = choice
         return le_command
     
-    # ----- inputs 2.0
+# ----- inputs 2.0
     
 class Input(tk.Frame):
     def __init__(self, input_parent: tk.Frame, input_label: str):
@@ -110,6 +125,22 @@ class Input(tk.Frame):
 
         self.input_label.grid(row=0, column=0)
         self.input_entry.grid(row=0, column=1)
+
+class WidgetGoBackButton(tk.Button):
+    def __init__(self, parent: tk.Frame, command: function):
+        tk.Button.__init__(
+            self, 
+            parent,
+            text="↩",
+            command=command,
+            bg=TRIAD_PALE, fg=TRIAD2,
+            font=("Arial", 14, "bold"),
+            border=2,
+        )
+    
+    def autoplace(self):
+        self.place(x=10, y=10, width=50, height=50)
+
 
 # --------- PAGES ----------
 
@@ -138,60 +169,14 @@ class PageMenuPrincipal(tk.Frame):
             self.controller.view.show_frame(id)
         return btn_page_onclick
 
-class PageLogin(tk.Frame):
-    #controller: Controller
-    def __init__(self, parent: tk.Tk, controller):
-        tk.Frame.__init__(self, parent)
-        self.controller = controller
-
-        # LOGIN
-
-        # title
-        self.label_titre = tk.Label(self, text="Connexion", font=("Arial", 16, "bold"))
-        self.label_titre.pack(pady=(0, 15))
-
-        # name
-        self.label_name = tk.Label(self, text="Tapez votre nom d'utilisateur")
-        self.label_name.pack()
-        self.field_name = tk.Entry(self, width=25)
-        self.field_name.pack(pady=(0, 8))
-
-        # password
-        self.label_password = tk.Label(self, text="Tapez votre mot de passe")
-        self.label_password.pack()
-        self.field_password = tk.Entry(self, width=25, show="*")
-        self.field_password.pack(pady=(0, 15))
-
-        self.bouton_connexion = tk.Button(self, text="Connexion", command=self.connexion)
-        self.bouton_connexion.pack(pady=(0, 15))
-
-        # Error text
-        self.error_text = tk.StringVar()
-        self.label_error = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
-        self.label_error.pack()
-
-    def connexion(self):
-        #https://www.w3schools.com/python/ref_string_strip.asp
-        username = self.field_name.get().strip()
-        password = self.field_password.get().strip()
-
-        is_valid = self.controller.handle_connection(username, password)
-
-        if is_valid:
-            # remove username if valid
-            self.field_name.delete(0, tk.END)
-            # empty error text
-            self.error_text.set("")
-        else:
-            # show invalid
-            self.error_text.set("Le nom d'utilisateur ou le mot de passe est incorrect")
-        # remove password regardless
-        self.field_password.delete(0, tk.END)
-
 class PageHistorique(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
 
         # titre
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
@@ -244,6 +229,10 @@ class PageEquipements(tk.Frame):
         tk.Frame.__init__(self, parent)
         self.controller = controller
 
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
         # titre
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
         self.label_titre.pack(pady=(20, 10))
@@ -287,6 +276,10 @@ class PageEmprunteurs(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
 
         # titre
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
@@ -343,6 +336,10 @@ class PageEmprunterEquipement (tk.Frame):
         self.controller = controller
         tk.Frame.__init__(self, parent)
 
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
         #headings
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
@@ -397,6 +394,10 @@ class PageAjouterEquipement (tk.Frame):
         self.equip_parent = parent
         tk.Frame.__init__(self, parent)
 
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageEquipements"))
+        self.back_btn.autoplace()
+
         #titres
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
@@ -427,6 +428,11 @@ class PageRetourner(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         tk.Frame.__init__(self, parent)
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
 
         #info 
         heading1 = Heading1(self, "Gestion des équipements")
@@ -466,20 +472,55 @@ class PageRetourner(tk.Frame):
         cancel_btn = CancelButton(self, "Annuler" ,command=lambda: print("Annulé"))
         cancel_btn.pack()
 
-# --------- COLORS ---------
-# Pour les couleurs, on a utilisé :
-# https://m2.material.io/design/color/the-color-system.html#tools-for-picking-colors
-# Strong
-PRIMARY = "#7e41da"
-SECONDARY = "#9dda41"
-ANALOG1 = "#af07cd"
-ANALOG2 = "#3c48cf"
-TRIAD1 = "#da419d"
-TRIAD2 = "#da7e41"
-# Pale
-PRIMARY_PALE = "#eee5f9" # mauve
-SECONDARY_PALE = "#f2fae6" # vert
-TRIAD_PALE = "#fdf4e6" # jaune
+class PageLogin(tk.Frame):
+    #controller: Controller
+    def __init__(self, parent: tk.Tk, controller):
+        tk.Frame.__init__(self, parent)
+        self.controller = controller
+
+        # LOGIN
+
+        # title
+        self.label_titre = tk.Label(self, text="Connexion", font=("Arial", 16, "bold"))
+        self.label_titre.pack(pady=(0, 15))
+
+        # name
+        self.label_name = tk.Label(self, text="Tapez votre nom d'utilisateur")
+        self.label_name.pack()
+        self.field_name = tk.Entry(self, width=25)
+        self.field_name.pack(pady=(0, 8))
+
+        # password
+        self.label_password = tk.Label(self, text="Tapez votre mot de passe")
+        self.label_password.pack()
+        self.field_password = tk.Entry(self, width=25, show="*")
+        self.field_password.pack(pady=(0, 15))
+
+        self.bouton_connexion = tk.Button(self, text="Connexion", command=self.connexion)
+        self.bouton_connexion.pack(pady=(0, 15))
+
+        # Error text
+        self.error_text = tk.StringVar()
+        self.label_error = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.label_error.pack()
+
+    def connexion(self):
+        #https://www.w3schools.com/python/ref_string_strip.asp
+        username = self.field_name.get().strip()
+        password = self.field_password.get().strip()
+
+        is_valid = self.controller.handle_connection(username, password)
+
+        if is_valid:
+            # remove username if valid
+            self.field_name.delete(0, tk.END)
+            # empty error text
+            self.error_text.set("")
+        else:
+            # show invalid
+            self.error_text.set("Le nom d'utilisateur ou le mot de passe est incorrect")
+        # remove password regardless
+        self.field_password.delete(0, tk.END)
 
 # --------- VIEW -----------
 
