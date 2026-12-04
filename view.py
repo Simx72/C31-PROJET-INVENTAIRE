@@ -122,10 +122,10 @@ class PageMenuPrincipal(tk.Frame):
         self.title.pack()
 
         page_buttons: dict[str, str] = {
-            "Equipements": "Équipements",
-            "Historique": "Historique",
-            "Emprunteurs": "Emprunteurs",
-            "Login": "Déconnexion"
+            "PageEquipements": "Équipements",
+            "PageHistorique": "Historique",
+            "PageEmprunteurs": "Emprunteurs",
+            "PageLogin": "Déconnexion"
         }
 
         for page_id, page_btn_name in page_buttons.items():
@@ -280,7 +280,7 @@ class PageEquipements(tk.Frame):
     def make_command(self, uuid: str):
         def le_command():
             PageEmprunterEquipement.id_equipement = uuid
-            self.controller.view.show_frame("EmprunterEquipement")
+            self.controller.view.show_frame("PageEmprunterEquipement")
         return le_command
 
 class PageEmprunteurs(tk.Frame):
@@ -368,7 +368,7 @@ class PageEmprunterEquipement (tk.Frame):
         confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: self.confirmer())
         confirm_btn.pack()
 
-        cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("Equipements"))
+        cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("PageEquipements"))
         cancel_btn.pack()
     
     choix: str = ""

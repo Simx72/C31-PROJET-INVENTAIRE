@@ -19,7 +19,7 @@ class Controller:
         print("login was valid ? ", is_valid)
         # change page
         if is_valid:
-            self.view.show_frame("MenuPrincipal")
+            self.view.show_frame("PageMenuPrincipal")
         # return
         return is_valid
 
