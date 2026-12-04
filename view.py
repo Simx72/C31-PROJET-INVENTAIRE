@@ -19,8 +19,9 @@ TRIAD_PALE = "#fdf4e6" # jaune
 
 # --------- ICONS -----------
 ICON_GOBACK = "↩"
-ICON_OK = "✅"
-ICON_CANCEL = "❌"
+ICON_CONTINUE = "➤"
+ICON_OK = "✔"
+ICON_CANCEL = "✘"
 ICON_LOCK = "🔐"
 ICON_BORROW = "📤"
 ICON_RETURN = "📥"
@@ -42,7 +43,7 @@ class ConfirmationButton(tk.Frame):
 
         self.confirm_button = tk.Button(
             self,
-            text=text,
+            text=text + " " + ICON_OK,
             command=command
         )
         self.confirm_button.pack()
@@ -54,7 +55,7 @@ class CancelButton(tk.Frame):
 
         self.cancel_button = tk.Button(
             self,
-            text=text,
+            text=text + " " + ICON_CANCEL,
             command=command
         )
         self.cancel_button.pack()
@@ -169,10 +170,10 @@ class PageMenuPrincipal(tk.Frame):
         self.title.pack()
 
         page_buttons: dict[str, str] = {
-            "PageEquipements": "Équipements",
-            "PageHistorique": "Historique",
-            "PageEmprunteurs": "Emprunteurs",
-            "PageLogin": "Déconnexion"
+            "PageEquipements": f"Équipements {ICON_STOCK}",
+            "PageHistorique": f"Historique {ICON_HISTORY}",
+            "PageEmprunteurs": f"Emprunteurs {ICON_CLIENTS}",
+            "PageLogin": f"Déconnexion {ICON_CANCEL}"
         }
 
         for page_id, page_btn_name in page_buttons.items():
@@ -497,7 +498,7 @@ class PageLogin(tk.Frame):
         # LOGIN
 
         # title
-        self.label_titre = tk.Label(self, text="Connexion", font=("Arial", 16, "bold"))
+        self.label_titre = tk.Label(self, text=f"Connexion {ICON_LOCK}", font=("Arial", 16, "bold"))
         self.label_titre.pack(pady=(0, 15))
 
         # name
@@ -512,7 +513,7 @@ class PageLogin(tk.Frame):
         self.field_password = tk.Entry(self, width=25, show="*")
         self.field_password.pack(pady=(0, 15))
 
-        self.bouton_connexion = tk.Button(self, text="Connexion", command=self.connexion)
+        self.bouton_connexion = tk.Button(self, text=f"Connexion {ICON_CONTINUE}", command=self.connexion)
         self.bouton_connexion.pack(pady=(0, 15))
 
         # Error text
