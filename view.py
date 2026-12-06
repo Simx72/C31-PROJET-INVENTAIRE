@@ -549,6 +549,14 @@ class PagePenalite(tk.Frame):
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
+        #table (a voir)
+        self.table = tk.Frame(self)
+        self.table.pack(fill="x")
+        self.table.columnconfigure(0, pad=40)
+        self.table.columnconfigure(1, pad=40)
+        self.table.columnconfigure(2, pad=40)
+        self.table.rowconfigure(0, pad=20)
+
         # title
         self.label_titre = tk.Label(self, text=f"Pénalité {ICON_PENALITY}", font=("Arial", 16, "bold"))
         self.label_titre.pack(pady=(0, 15))
@@ -565,7 +573,7 @@ class PagePenalite(tk.Frame):
         self.field_firstname_penality = tk.Entry(self, width=25)
         self.field_firstname_penality.pack(pady=(0, 15))
 
-        # uuid
+        # uuid (optionnel?)
         self.label_uuid_penality = tk.Label(self, text="Matricule du client")
         self.label_uuid_penality.pack()
         self.field_uuid_penality = tk.Entry(self, width=25)
@@ -576,6 +584,19 @@ class PagePenalite(tk.Frame):
         self.label_uuid_penality.pack()
         self.field_uuid_penality = tk.Entry(self, width=25)
         self.field_uuid_penality.pack(pady=(0, 15))
+
+        #### equipement => missing return date or late
+        # id equipement
+        self.label_id_equipement = tk.Label(self, text="Code de l'équipement")
+        self.label_id_equipement.pack()
+        self.field_id_equipement = tk.Entry(self, width=25)
+        self.field_id_equipement.pack(pady=(0, 15))
+
+        # name equipement
+        self.label_name_equipement = tk.Label(self, text="Code de l'équipement")
+        self.label_name_equipement.pack()
+        self.field_name_equipement = tk.Entry(self, width=25)
+        self.field_name_equipement.pack(pady=(0, 15))
 
 
 
