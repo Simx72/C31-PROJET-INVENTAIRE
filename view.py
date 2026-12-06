@@ -33,6 +33,7 @@ ICON_FORM = "📝"
 ICON_STOCK = "📦"
 ICON_HISTORY = "📜"
 ICON_CLIENTS = "👥"
+ICON_PENALITY = "$"
 
 # --------- WIDGETS ---------
 
@@ -539,6 +540,50 @@ class PageLogin(tk.Frame):
         # remove password regardless
         self.field_password.delete(0, tk.END)
 
+class PagePenalite(tk.Frame):
+    def __init__(self, parent: tk.Tk, controller):
+        self.parent = parent
+        tk.Frame.__init__(self, parent)
+
+        # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
+        # title
+        self.label_titre = tk.Label(self, text=f"Pénalité {ICON_PENALITY}", font=("Arial", 16, "bold"))
+        self.label_titre.pack(pady=(0, 15))
+
+        # last name
+        self.label_lastname_penality = tk.Label(self, text="Nom")
+        self.label_lastname_penality.pack()
+        self.field_lastname_penality = tk.Entry(self, width=25)
+        self.field_lastname_penality.pack(pady=(0, 8))
+
+        # first name
+        self.label_firstname_penality = tk.Label(self, text="Prenom")
+        self.label_firstname_penality.pack()
+        self.field_firstname_penality = tk.Entry(self, width=25)
+        self.field_firstname_penality.pack(pady=(0, 15))
+
+        # uuid
+        self.label_uuid_penality = tk.Label(self, text="Matricule du client")
+        self.label_uuid_penality.pack()
+        self.field_uuid_penality = tk.Entry(self, width=25)
+        self.field_uuid_penality.pack(pady=(0, 15))
+
+        # email
+        self.label_uuid_penality = tk.Label(self, text="Courriel du client")
+        self.label_uuid_penality.pack()
+        self.field_uuid_penality = tk.Entry(self, width=25)
+        self.field_uuid_penality.pack(pady=(0, 15))
+
+
+
+
+
+
+
+
 # --------- VIEW -----------
 
 PAGES: tuple[type[tk.Frame], ...] = (
@@ -549,7 +594,8 @@ PAGES: tuple[type[tk.Frame], ...] = (
     PageEmprunteurs,
     PageAjouterEquipement,
     PageEmprunterEquipement,
-    PageRetourner
+    PageRetourner,
+    PagePenalite
 )
 
 class View(tk.Tk):
