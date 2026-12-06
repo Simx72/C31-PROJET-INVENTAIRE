@@ -130,17 +130,35 @@ class InputSelect(tk.Frame):
     def __init__(self, parent: tk.Frame, options: dict[str, str]):
         tk.Frame.__init__(self, parent)
         self.choice = ""
-        for key in options:
+        self.buttons: dict[str, tk.Button] = {}
+        for key in options.keys():
             option = options[key]
-            tk.Button(self, text=option, command=self.make_command(key)).pack()
+            button = tk.Button(self, text=option, command=self.make_command(key))
+            button.pack()
+            self.buttons[key] = button
+
+    def update_data(self, options: dict[str, str]):
+        for button in self.buttons.values():
+            button.destroy()
+        self.buttons = dict()
+        for key in options.keys():
+            option = options[key]
+            button = tk.Button(self, text=option, command=self.make_command(key))
+            button.pack()
+            self.buttons[key] = button
 
     def make_command(self, choice: str):
-        def le_command():
+        def command():
             self.choice = choice
-        return le_command
-    
+            # set all buttons gray
+            for buttons in self.buttons.values():
+                buttons.configure(bg="#ccc")
+            # set choice white
+            self.buttons[choice].configure(bg="#fff")
+        return command
+
 # ----- inputs 2.0
-    
+
 class Input(tk.Frame):
     def __init__(self, input_parent: tk.Frame, input_label: str):
         super().__init__(input_parent)
@@ -285,7 +303,7 @@ class PageEquipements(tk.Frame):
     def make_command(self, uuid: str):
         def command():
             print(f"Start page {PageEmprunterEquipement.__name__} with item id {uuid}")
-            PageEmprunterEquipement_id_equipement = uuid
+            PageEmprunterEquipement.item_id = uuid
             self.controller.view.show_frame("PageEmprunterEquipement")
         return command
 
@@ -335,9 +353,9 @@ class PageEmprunteurs(tk.Frame):
             tk.Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
             tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
             tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
-        
-PageEmprunterEquipement_id_equipement: str = ""
+
 class PageEmprunterEquipement (tk.Frame):
+    item_id: str = ""
 
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
@@ -362,23 +380,34 @@ class PageEmprunterEquipement (tk.Frame):
         emprunteurs = self.controller.get_emprunteurs_list()
         emprunteurs_dict: dict[str, str] = {}
         for emprunteur in emprunteurs:
-            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")" 
+            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")"
         self.select_borrower = InputSelect(self, emprunteurs_dict)
         self.select_borrower.pack(pady=(0, 20))
-
-        # error
-        self.error_text = tk.StringVar()
-        self.error_label = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
-        self.error_label.pack(pady=(0, 20))
 
         confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: self.confirmer())
         confirm_btn.pack()
 
-        cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("PageEquipements"))
+        cancel_btn = CancelButton(self, "Annuler", command=lambda: self.annuler())
         cancel_btn.pack()
 
+        # error
+        self.error_text = tk.StringVar()
+        self.error_label = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.error_label.pack(pady=20)
+
+    def update_data(self):
+        emprunteurs = self.controller.get_emprunteurs_list()
+        emprunteurs_dict: dict[str, str] = {}
+        for emprunteur in emprunteurs:
+            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")"
+        self.select_borrower.update_data(emprunteurs_dict)
+
+    def annuler(self):
+        self.controller.view.show_frame("PageEquipements")
+        self.error_text.set("")
+
     def confirmer(self):
-        item_id = PageEmprunterEquipement_id_equipement
+        item_id = PageEmprunterEquipement.item_id
         client_id = self.select_borrower.choice
         print(f"Emprunter item ({item_id}) to client ({client_id})")
         if item_id == "":
@@ -388,9 +417,11 @@ class PageEmprunterEquipement (tk.Frame):
         else:
             ok, err_id = self.controller.handle_borrow_item(item_id, client_id)
             if not ok:
+                print(f"Emprunter ERROR: {err_id}")
                 self.error_text.set(FRENCH_ERRORS[err_id])
             else:
                 self.error_text.set("")
+                self.controller.view.show_frame("PageEquipements")
 
 class PageAjouterEquipement (tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -569,7 +600,6 @@ class View(tk.Tk):
         self.frames = {}
         self.set_frames(PAGES)
         self.show_frame(PAGES[0].__name__)
-        self.show_frame(PageEmprunterEquipement.__name__)
 
     def set_frames(self, frames: tuple[type[tk.Frame], ...]):
         for F in frames:

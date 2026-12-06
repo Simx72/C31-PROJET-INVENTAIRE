@@ -23,16 +23,16 @@ class Controller:
             self.view.show_frame("PageMenuPrincipal")
         # return
         return is_valid
-    
+
     def handle_borrow_item(self, item_id: str, client_id: str) -> tuple[bool, str]:
         # get item
         if not self.model.db.items.exists(item_id):
             return (False, "UNKNOWN_ITEM")
         item = self.model.db.items.get_row_by_uuid(item_id)
         # get client
-        if not self.model.db.items.exists(item_id):
+        if not self.model.db.clients.exists(client_id):
             return (False, "UNKNOWN_CLIENT")
-        client = self.model.db.clients.get_row_by_uuid(item_id)
+        client = self.model.db.clients.get_row_by_uuid(client_id)
         # check item is available
         is_item_available = item["available"] == "1"
         if not is_item_available:
@@ -42,10 +42,12 @@ class Controller:
         if not is_client_allowed:
             return (False, "CLIENT_NOT_ALLOWED")
         # add to borrow table
+        days = 30
         self.model.db.borrows.insert_row({
             "date": datetime.now().isoformat(),
             "client_id": client_id,
-            "item_id": item_id
+            "item_id": item_id,
+            "seconds": str(3600*24*days)
         })
         # set item unavailable
         self.model.db.items.modify_row(item_id, {
