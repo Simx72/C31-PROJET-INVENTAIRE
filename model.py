@@ -26,23 +26,45 @@ class Table:
             self.read_from_file()
         else:
             self.write_to_file()
+
+    def exists(self, uuid: str) -> bool:
+        self.read_from_file()
+        uuid_parsed = UUID(uuid)
+        for key in self.rows.keys():
+            if key == uuid_parsed:
+                return True
+        return False
     
     def insert_row(self, values: dict[str, str]) -> str:
         # errors
         user_fields = self.fields.difference({"uuid"});
         invalid = set(values.keys()).difference(user_fields)
         if len(invalid) > 0:
-            raise ValueError(f"Invalid fields provided: {invalid}")
+            raise ValueError(f"Invalid fields provided: {tuple(invalid)}")
         missing = user_fields.difference(values.keys())
         if len(missing) > 0:
-            raise ValueError(f"Missing fields: {missing}")
+            raise ValueError(f"Missing fields: {tuple(missing)}")
         # save new record
         uuid = uuid4()
         self.rows[uuid] = values | { "uuid": str(uuid) }
         self.write_to_file()
         return str(uuid)
     
+    def modify_row(self, uuid: str, values: dict[str, str]) -> bool:
+        # errors
+        user_fields = self.fields.difference({"uuid"})
+        invalid = set(values.keys()).difference(user_fields)
+        if len(invalid) > 0:
+            raise ValueError(f"Invalid fields provided: {tuple(invalid)}")
+        # get record
+        record = self.rows[UUID(uuid)]
+        for key, value in values.items():
+            record[key] = value
+        self.write_to_file()
+        return True
+
     def get_row_by_uuid(self, uuid: str) -> dict[str, str]:
+        self.read_from_file()
         return self.rows[UUID(uuid)]
     
     def get_all_rows(self) -> list[dict[str, str]]:
@@ -101,13 +123,34 @@ class Db:
         # get data dir
         datadir = Db._create_and_get_datadir()
         # create tables
-        self.users   = Table(datadir, "users.csv",   { "username", "password" })
-        self.logs    = Table(datadir, "logs.csv",    { "type", "user", "client", "details" })
-        self.borrows = Table(datadir, "borrows.csv", { "date", "borrower_id", "item_id" })
-        self.items   = Table(datadir, "items.csv",   { "id", "name", "category", "conditions", "available" })
-        #                                                                                      "available": "1" or "0"
-        self.clients = Table(datadir, "clients.csv", { "name", "status" })
-        #                                                      "status": "staff" or "student"
+        self.users   = Table(datadir, "users.csv",   {
+            "username",
+            "password"
+        })
+        self.logs    = Table(datadir, "logs.csv",    {
+            "type",
+            "user",
+            "client",
+            "details"
+        })
+        self.borrows = Table(datadir, "borrows.csv", {
+            "date",
+            "client_id",
+            "item_id",
+            "seconds" # number of seconds the item was borrowed (if a month, set to 3600*24*30)
+        })
+        self.items   = Table(datadir, "items.csv",   {
+            "id",
+            "name",
+            "category",
+            "conditions",
+            "available" # "1" or "0"
+        })
+        self.clients = Table(datadir, "clients.csv", {
+            "name",
+            "status", # "staff" or "student"
+            "banned"  # "1" or "0"
+        })
 
     @staticmethod
     def _get_datadir() -> Path:
@@ -147,8 +190,8 @@ class Model():
             self.db.users.insert_row({ "username": "admin", "password": "0000" })
         # Add some borrowers/clients if no clients
         if len(self.db.clients) == 0:
-            self.db.clients.insert_row({ "name": "Test Employé", "status": "staff" })
-            self.db.clients.insert_row({ "name": "Test Étudiant", "status": "student" })
+            self.db.clients.insert_row({ "name": "Test Employé", "banned": "0", "status": "staff" })
+            self.db.clients.insert_row({ "name": "Test Étudiant", "banned": "0", "status": "student" })
         # Add some equipements/items if no equipements
         if len(self.db.items) == 0:
             self.db.items.insert_row({ "id": "EQ_001", "name": "ordinateur_Acer", "category": "computer", "conditions": "good", "available": "1" })
