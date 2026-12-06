@@ -353,10 +353,10 @@ class PageEmprunterEquipement (tk.Frame):
         heading1.pack()
 
         heading2 = Heading2(self, "Emprunt d'équipement")
-        heading2.pack()
+        heading2.pack(pady=(0,10))
 
-        heading3 = Heading3(self, "Information de l'emprunteur")
-        heading3.pack()
+        heading3 = Heading3(self, "Choisir l'emprunteur:")
+        heading3.pack(pady=(0, 4))
 
         # CHOICE OF BORROWER
         emprunteurs = self.controller.get_emprunteurs_list()
@@ -364,11 +364,12 @@ class PageEmprunterEquipement (tk.Frame):
         for emprunteur in emprunteurs:
             emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")" 
         self.select_borrower = InputSelect(self, emprunteurs_dict)
-        self.select_borrower.pack()
+        self.select_borrower.pack(pady=(0, 20))
 
         # error
         self.error_text = tk.StringVar()
         self.error_label = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.error_label.pack(pady=(0, 20))
 
         confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: self.confirmer())
         confirm_btn.pack()
@@ -380,11 +381,16 @@ class PageEmprunterEquipement (tk.Frame):
         item_id = PageEmprunterEquipement_id_equipement
         client_id = self.select_borrower.choice
         print(f"Emprunter item ({item_id}) to client ({client_id})")
-        ok, err_id = self.controller.handle_borrow_item(item_id, client_id)
-        if not ok:
-            self.error_text.set(FRENCH_ERRORS[err_id])
+        if item_id == "":
+            self.error_text.set("L'équipement n'a pas été choisi")
+        elif client_id == "":
+            self.error_text.set("L'emprunteur n'a pas été choisi")
         else:
-            self.error_text.set("")
+            ok, err_id = self.controller.handle_borrow_item(item_id, client_id)
+            if not ok:
+                self.error_text.set(FRENCH_ERRORS[err_id])
+            else:
+                self.error_text.set("")
 
 class PageAjouterEquipement (tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -563,6 +569,7 @@ class View(tk.Tk):
         self.frames = {}
         self.set_frames(PAGES)
         self.show_frame(PAGES[0].__name__)
+        self.show_frame(PageEmprunterEquipement.__name__)
 
     def set_frames(self, frames: tuple[type[tk.Frame], ...]):
         for F in frames:
