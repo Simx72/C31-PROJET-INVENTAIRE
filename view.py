@@ -34,6 +34,15 @@ ICON_STOCK = "📦"
 ICON_HISTORY = "📜"
 ICON_CLIENTS = "👥"
 
+# --------- FRENCH ERRORS ---------
+
+FRENCH_ERRORS = {
+    "UNKNOWN_ITEM": "L'équipement n'a pas été trouvé",
+    "UNKNOWN_CLIENT": "L'emprunteur n'a pas été trouvé",
+    "ITEM_NOT_AVAILABLE": "L'équipement n'est pas disponible",
+    "CLIENT_NOT_ALLOWED": "L'emprunteur ne peut pas emprunter cet équipement",
+}
+
 # --------- WIDGETS ---------
 
 class ConfirmationButton(tk.Frame):
@@ -121,7 +130,6 @@ class InputSelect(tk.Frame):
     def __init__(self, parent: tk.Frame, options: dict[str, str]):
         tk.Frame.__init__(self, parent)
         self.choice = ""
-        print(options)
         for key in options:
             option = options[key]
             tk.Button(self, text=option, command=self.make_command(key)).pack()
@@ -177,7 +185,6 @@ class PageMenuPrincipal(tk.Frame):
         }
 
         for page_id, page_btn_name in page_buttons.items():
-            print(f"setting {page_id} : {page_btn_name}")
             btn = tk.Button(self, text=page_btn_name, command=self.make_btn_page_onclick(page_id))
             btn.pack()
 
@@ -216,14 +223,7 @@ class PageHistorique(tk.Frame):
 
     def update_data(self):
         print("Updating data of " + PageHistorique.__name__)
-        if __name__ == "__main__":
-            print("Using test data")
-            emprunteurs = [
-                {'name': 'Test Étudiant', 'status': 'student', 'uuid': '4fddde22-4b52-4790-b43e-45b2d5a34b03'},
-                {'name': 'Test Employé', 'status': 'staff', 'uuid': '9b255eaf-6e09-4789-9a08-52b9c08dd1be'}
-            ]
-        else:
-            emprunteurs = self.controller.get_emprunteurs_list()
+        emprunteurs = self.controller.get_emprunteurs_list()
         self.clear_table()
         # create headers
         tk.Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
@@ -235,7 +235,6 @@ class PageHistorique(tk.Frame):
             uuid_formatted = emprunteur["uuid"]
             name = emprunteur["name"]
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
-            print(f"Setting: '{name}' {status} ({uuid})")
             self.table.rowconfigure(i + 1, pad=10)
             tk.Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
             tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
@@ -284,10 +283,11 @@ class PageEquipements(tk.Frame):
             tk.Button(self.table, text="Emprunter", command=self.make_command(uuid)).grid(row=i+1, column=1)
 
     def make_command(self, uuid: str):
-        def le_command():
-            PageEmprunterEquipement.id_equipement = uuid
+        def command():
+            print(f"Start page {PageEmprunterEquipement.__name__} with item id {uuid}")
+            PageEmprunterEquipement_id_equipement = uuid
             self.controller.view.show_frame("PageEmprunterEquipement")
-        return le_command
+        return command
 
 class PageEmprunteurs(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -319,14 +319,7 @@ class PageEmprunteurs(tk.Frame):
 
     def update_data(self):
         print("Updating data of " + PageEmprunteurs.__name__)
-        if __name__ == "__main__":
-            print("Using test data")
-            emprunteurs = [
-                {'name': 'Test Étudiant', 'status': 'student', 'uuid': '4fddde22-4b52-4790-b43e-45b2d5a34b03'},
-                {'name': 'Test Employé', 'status': 'staff', 'uuid': '9b255eaf-6e09-4789-9a08-52b9c08dd1be'}
-            ]
-        else:
-            emprunteurs = self.controller.get_emprunteurs_list()
+        emprunteurs = self.controller.get_emprunteurs_list()
         self.clear_table()
         # create headers
         tk.Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
@@ -338,15 +331,13 @@ class PageEmprunteurs(tk.Frame):
             uuid_formatted = emprunteur["uuid"]
             name = emprunteur["name"]
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
-            # print(f"Setting: '{name}' {status} ({uuid})")
             self.table.rowconfigure(i + 1, pad=10)
             tk.Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
             tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
             tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
         
+PageEmprunterEquipement_id_equipement: str = ""
 class PageEmprunterEquipement (tk.Frame):
-
-    id_equipement: str = ""
 
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
@@ -384,27 +375,16 @@ class PageEmprunterEquipement (tk.Frame):
 
         cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("PageEquipements"))
         cancel_btn.pack()
-    
-    choix: str = ""
 
     def confirmer(self):
-        print("Confirmation de id: " + PageEmprunterEquipement.id_equipement)
-        equipements = self.controller.get_equipements_list()
-        equipement = equipements.get_row_by_uuid(PageEmprunterEquipement.id_equipement)
-        
-        if equipement["available"] == "0":
-            self.error_text.set("L'équipement n'est pas disponible")
-            return
-        if self.select_borrower.choice == "":
-            self.error_text.set("Selectionnez l'emprunteur")
-            return
-
-        self.controller.get_emprunts_list().insert_row({
-            "date": datetime.datetime.today().isoformat(),
-            "borrower_id": self.select_borrower.choice,
-            "item_id": PageEmprunterEquipement.id_equipement
-        })
-        print("Added emprunt")
+        item_id = PageEmprunterEquipement_id_equipement
+        client_id = self.select_borrower.choice
+        print(f"Emprunter item ({item_id}) to client ({client_id})")
+        ok, err_id = self.controller.handle_borrow_item(item_id, client_id)
+        if not ok:
+            self.error_text.set(FRENCH_ERRORS[err_id])
+        else:
+            self.error_text.set("")
 
 class PageAjouterEquipement (tk.Frame):
     def __init__(self, parent: tk.Tk, controller):

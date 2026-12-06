@@ -1,5 +1,6 @@
 from model import Model, Table
 from view import View
+from datetime import datetime
 
 class Controller:
     # Properties - hints
@@ -22,6 +23,36 @@ class Controller:
             self.view.show_frame("PageMenuPrincipal")
         # return
         return is_valid
+    
+    def handle_borrow_item(self, item_id: str, client_id: str) -> tuple[bool, str]:
+        # get item
+        if not self.model.db.items.exists(item_id):
+            return (False, "UNKNOWN_ITEM")
+        item = self.model.db.items.get_row_by_uuid(item_id)
+        # get client
+        if not self.model.db.items.exists(item_id):
+            return (False, "UNKNOWN_CLIENT")
+        client = self.model.db.clients.get_row_by_uuid(item_id)
+        # check item is available
+        is_item_available = item["available"] == "1"
+        if not is_item_available:
+            return (False, "ITEM_NOT_AVAILABLE")
+        # check client is not banned
+        is_client_allowed = client["banned"] == "0"
+        if not is_client_allowed:
+            return (False, "CLIENT_NOT_ALLOWED")
+        # add to borrow table
+        self.model.db.borrows.insert_row({
+            "date": datetime.now().isoformat(),
+            "client_id": client_id,
+            "item_id": item_id
+        })
+        # set item unavailable
+        self.model.db.items.modify_row(item_id, {
+            "available": "0"
+        })
+        # all ok
+        return (True, "")
 
     def get_emprunteurs_list(self) -> Table:
         return self.model.db.clients
