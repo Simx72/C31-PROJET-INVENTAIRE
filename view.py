@@ -303,15 +303,22 @@ class PageEquipements(tk.Frame):
             disponible = emprunteur["available"] == "1"
 
             if disponible:
-                tk.Button(self.table, text="Emprunter", command=self.make_command(uuid)).grid(row=i+1, column=1)
+                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid)).grid(row=i+1, column=1)
             else:
-                tk.Button(self.table, text="Retouner", command=self.make_command(uuid)).grid(row=i+1, column=1)
+                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i+1, column=1)
 
-    def make_command(self, uuid: str):
+    def make_command_emprunter(self, uuid: str):
         def command():
             print(f"Start page {PageEmprunterEquipement.__name__} with item id {uuid}")
             PageEmprunterEquipement.item_id = uuid
             self.controller.view.show_frame("PageEmprunterEquipement")
+        return command
+    
+    def make_command_retouner(self, uuid: str):
+        def command():
+            print(f"Start page {PageRetourner.__name__} with item id {uuid}")
+            PageRetourner.item_id = uuid
+            self.controller.view.show_frame("PageRetourner")
         return command
 
 class PageEmprunteurs(tk.Frame):
