@@ -298,7 +298,14 @@ class PageEquipements(tk.Frame):
             name = emprunteur["name"]
             self.table.rowconfigure(i + 1, pad=10)
             tk.Label(self.table, text=name, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
-            tk.Button(self.table, text="Emprunter", command=self.make_command(uuid)).grid(row=i+1, column=1)
+
+            # if emprunter
+            disponible = emprunteur["available"] == "1"
+
+            if disponible:
+                tk.Button(self.table, text="Emprunter", command=self.make_command(uuid)).grid(row=i+1, column=1)
+            else:
+                tk.Button(self.table, text="Retouner", command=self.make_command(uuid)).grid(row=i+1, column=1)
 
     def make_command(self, uuid: str):
         def command():
@@ -422,6 +429,7 @@ class PageEmprunterEquipement (tk.Frame):
             else:
                 self.error_text.set("")
                 self.controller.view.show_frame("PageEquipements")
+                self.controller.view.frames["PageEquipements"].update_data()
 
 class PageAjouterEquipement (tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -641,7 +649,8 @@ class View(tk.Tk):
 
         self.frames = {}
         self.set_frames(PAGES)
-        self.show_frame(PAGES[0].__name__)
+        self.show_frame(PAGES[0].__name__) 
+        self.show_frame("PageEquipements")
 
     def set_frames(self, frames: tuple[type[tk.Frame], ...]):
         for F in frames:
