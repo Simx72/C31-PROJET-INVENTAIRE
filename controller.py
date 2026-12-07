@@ -55,6 +55,40 @@ class Controller:
         # all ok
         return (True, "")
 
+    def submit_ajouter_emprunteur(self, client_names: str, client_id: str, client_status: str) -> tuple[bool, str]:
+        # get entry values
+
+        # name and last name
+        if not self.model.db.clients.fields(client_names):
+            return (False, "EMPTY_CLIENT_FIELD")
+        
+        # matricule
+        if not self.model.db.logs.fields(client_id):
+            return (False, "EMPTY_ID_FIELD")
+        
+        # status
+        if not self.model.db.clients.fields(client_status):
+            return (False, "EMPTY_STATUS_FIELD")
+        
+         # email
+        
+        #  is_client_allowed = client["banned"] == "0"
+        # if not is_client_allowed:
+        #     return (False, "CLIENT_NOT_ALLOWED")
+        
+        # add to borrower table
+
+
+       
+       
+        # matricule
+       
+
+        # status_client = self.view.status
+
+
+
+
     def get_emprunteurs_list(self) -> Table:
         return self.model.db.clients
 

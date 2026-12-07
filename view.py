@@ -517,6 +517,7 @@ class PageRetourner(tk.Frame):
 class PageAjouterClient(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
+        self.controller = controller
         tk.Frame.__init__(self, parent)
 
          # Widget GoBackButton
@@ -528,8 +529,6 @@ class PageAjouterClient(tk.Frame):
         heading1.pack()
 
         
-        
-
         heading3 = Heading3(self, "Status emprunteur")
         heading3.pack()
 
@@ -544,15 +543,26 @@ class PageAjouterClient(tk.Frame):
         heading2 = Heading2(self, "Information de l'emprunteur")
         heading2.pack()
 
-        self.id_input = Input(self, "Nom : ")
-        self.id_input.pack()
+        self.borrower_name_input = Input(self, "Nom : ")
+        self.borrower_name_input.pack()
 
-        self.id_input = Input(self, "Prénom : ")
-        self.id_input.pack()
+        self.borrower_first_name_input = Input(self, "Prénom : ")
+        self.borrower_first_name_input.pack()
 
 
-        self.id_input = Input(self, "No. d'identifiant (matricule ou ): ")
-        self.id_input.pack()
+        self.borrower_matricule_input = Input(self, "No. d'identifiant (matricule ou ): ")
+        self.borrower_matricule_input.pack()
+
+        self.borrower_email_input = Input(self, "Courriel : ")
+        self.borrower_email_input.pack()
+
+        confirm_btn = ConfirmationButton(self, "Ajouter l'emprunteur", command=lambda: print("Confirmé"))
+        confirm_btn.pack()
+
+        cancel_btn = CancelButton(self, "Annuler" ,command=lambda: print("Annulé"))
+        cancel_btn.pack()
+
+    
 
 
 
