@@ -54,6 +54,19 @@ class Controller:
         })
         # all ok
         return (True, "")
+    
+
+    def handle_item_return(self, item_id):
+        # get item
+        if not self.model.db.items.exists(item_id):
+            return (False, "UNKNOWN_ITEM")
+        item = self.model.db.items.get_row_by_uuid(item_id)
+        print(f"retour de l'item = {item}")
+        self.model.db.items.modify_row(item_id, {
+            "available": "1"
+        })
+
+
 
     def submit_ajouter_emprunteur(self, client_names: str, client_id: str, client_status: str) -> tuple[bool, str]:
         # get entry values
