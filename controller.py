@@ -42,12 +42,11 @@ class Controller:
         if not is_client_allowed:
             return (False, "CLIENT_NOT_ALLOWED")
         # add to borrow table
-        days = 30
         self.model.db.borrows.insert_row({
             "date": datetime.now().isoformat(),
             "client_id": client_id,
             "item_id": item_id,
-            "seconds": str(3600*24*days)
+            "seconds": "" # could be used to set the time that this item will be borrowed for
         })
         # set item unavailable
         self.model.db.items.modify_row(item_id, {
