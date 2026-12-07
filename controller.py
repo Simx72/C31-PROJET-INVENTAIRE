@@ -50,7 +50,8 @@ class Controller:
         })
         # set item unavailable
         self.model.db.items.modify_row(item_id, {
-            "available": "0"
+            "available": "0",
+            "borrower": client_id
         })
         # all ok
         return (True, "")
@@ -63,7 +64,8 @@ class Controller:
         item = self.model.db.items.get_row_by_uuid(item_id)
         print(f"retour de l'item = {item}")
         self.model.db.items.modify_row(item_id, {
-            "available": "1"
+            "available": "1",
+            "borrower" : ""
         })
 
 
@@ -99,6 +101,9 @@ class Controller:
 
     def get_historique(self) -> Table:
         return self.model.db.logs
+    
+    def get_client_by_id(self, id):
+        return self.model.db.clients.get_row_by_uuid(id)
 
 
 if __name__ == "__main__":

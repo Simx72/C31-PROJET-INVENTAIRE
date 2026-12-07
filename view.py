@@ -277,6 +277,7 @@ class PageEquipements(tk.Frame):
         self.table.pack(fill="x")
         self.table.columnconfigure(0, pad=40)
         self.table.columnconfigure(1, pad=40)
+        self.table.columnconfigure(2, pad=40)
         self.table.rowconfigure(0, pad=20)
         
         self.update_data()
@@ -293,6 +294,7 @@ class PageEquipements(tk.Frame):
         # create headers
         tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=0)
         tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold")).grid(row=0, column=1)
+        tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold")).grid(row=0, column=2)
         # add rows
         for i, emprunteur in enumerate(equipements):
             uuid = emprunteur["uuid"]
@@ -307,6 +309,21 @@ class PageEquipements(tk.Frame):
                 tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid)).grid(row=i+1, column=1)
             else:
                 tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i+1, column=1)
+            
+
+            # show borrower
+            client_id = emprunteur["borrower"]
+            client_name = "x"
+            if client_id != "":
+                client = self.controller.get_client_by_id(client_id)
+                client_name = client["name"]
+            tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
+
+
+
+
+                
+
 
     def make_command_emprunter(self, uuid: str):
         def command():
