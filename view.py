@@ -41,6 +41,7 @@ FRENCH_ERRORS = {
     "UNKNOWN_CLIENT": "L'emprunteur n'a pas été trouvé",
     "ITEM_NOT_AVAILABLE": "L'équipement n'est pas disponible",
     "CLIENT_NOT_ALLOWED": "L'emprunteur ne peut pas emprunter cet équipement",
+    ""
 }
 
 # --------- WIDGETS ---------
@@ -505,9 +506,6 @@ class PageRetourner(tk.Frame):
         self.controller.view.show_frame("PageEquipements")
         self.controller.view.frames["PageEquipements"].update_data()
 
-
-
-
     def cancel(self):
         self.controller.view.show_frame("PageEquipements")
 
@@ -560,8 +558,42 @@ class PageAjouterClient(tk.Frame):
         confirm_btn = ConfirmationButton(self, "Ajouter l'emprunteur", command=lambda: print("Confirmé"))
         confirm_btn.pack()
 
-        cancel_btn = CancelButton(self, "Annuler" ,command=lambda: print("Annulé"))
-        cancel_btn.pack()
+        # Error text
+        self.error_text = tk.StringVar()
+        self.label_error = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.label_error.pack()
+
+    def update_data(self):
+        emprunteurs = self.controller.get_emprunteurs_list()
+        emprunteurs_dict: dict[str, str] = {}
+        for emprunteur in emprunteurs:
+            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")"
+        self.select_borrower.update_data(emprunteurs_dict)
+
+    def annuler(self):
+        self.controller.view.show_frame("PageEmprunteurs")
+        self.error_text.set("")
+
+    def confirmer(self):
+        client_id = self.select_borrower.choice
+        print(f"New borrower ({client_id})")
+        if self.borrower_name_input == "":
+            self.error_text.set("Veuillez entrer votre nom.")
+        elif self.borrower_first_name_input == "":
+            self.error_text.set("Veuillez entrer votre prénom.")
+        elif self.borrower_matricule_input == "":
+            self.error_text.set("Veuillez entrer votre matricule.")
+        elif self.borrower_email_input == "":
+            self.error_text.set("Veuillez entrer votre adresse courriel.")
+        else:
+            ok, err_id = self.controller.submit_ajouter_emprunteur(client_id)
+            if not ok:
+                print(f"Nouveau client ERROR: {err_id}")
+                self.error_text.set(FRENCH_ERRORS[err_id])
+            else:
+                self.error_text.set("")
+                self.controller.view.show_frame("PageEmprunteurs")
+                self.controller.view.frames["PageEmprunteurs"].update_data()
 
     
 

@@ -72,6 +72,9 @@ class Controller:
         # get entry values
 
         # name and last name
+        if not self.model.db.clients.exists(client_id):
+            return (False, "UNKNOWN_CLIENT")
+
         if not self.model.db.clients.fields(client_names):
             return (False, "EMPTY_CLIENT_FIELD")
         
@@ -84,23 +87,6 @@ class Controller:
             return (False, "EMPTY_STATUS_FIELD")
         
          # email
-        
-        #  is_client_allowed = client["banned"] == "0"
-        # if not is_client_allowed:
-        #     return (False, "CLIENT_NOT_ALLOWED")
-        
-        # add to borrower table
-
-
-       
-       
-        # matricule
-       
-
-        # status_client = self.view.status
-
-
-
 
     def get_emprunteurs_list(self) -> Table:
         return self.model.db.clients
