@@ -506,6 +506,48 @@ class PageRetourner(tk.Frame):
         cancel_btn = CancelButton(self, "Annuler" ,command=lambda: print("Annulé"))
         cancel_btn.pack()
 
+class PageAjouterClient(tk.Frame):
+    def __init__(self, parent: tk.Tk, controller):
+        self.parent = parent
+        tk.Frame.__init__(self, parent)
+
+         # Widget GoBackButton
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn.autoplace()
+
+        # title
+        heading1 = Heading1(self, "Ajouter un emprunteur")
+        heading1.pack()
+
+        
+        
+
+        heading3 = Heading3(self, "Status emprunteur")
+        heading3.pack()
+
+        # choose status
+        status = tk.StringVar(value="Personnel")
+        for name in ["Personnel", "Étudiant"]:
+            rb = tk.Radiobutton(self, text=name, variable=status, value=name)
+            rb.pack(anchor="w", padx=20)
+
+        
+        # information
+        heading2 = Heading2(self, "Information de l'emprunteur")
+        heading2.pack()
+
+        self.id_input = Input(self, "Nom : ")
+        self.id_input.pack()
+
+        self.id_input = Input(self, "Prénom : ")
+        self.id_input.pack()
+
+
+        self.id_input = Input(self, "No. d'identifiant (matricule ou ): ")
+        self.id_input.pack()
+
+
+
 class PageLogin(tk.Frame):
     #controller: Controller
     def __init__(self, parent: tk.Tk, controller):
