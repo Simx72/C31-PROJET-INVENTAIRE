@@ -661,7 +661,7 @@ class View(tk.Tk):
         self.frames = {}
         self.set_frames(PAGES)
         self.show_frame("PageLogin") 
-        self.show_frame("PageEquipements")
+        
 
     def set_frames(self, frames: tuple[type[tk.Frame], ...]):
         for F in frames:
