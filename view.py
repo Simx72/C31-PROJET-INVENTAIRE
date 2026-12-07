@@ -476,6 +476,7 @@ class PageAjouterEquipement (tk.Frame):
 class PageRetourner(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
+        self.controller = controller
         tk.Frame.__init__(self, parent)
 
         # Widget GoBackButton
@@ -493,33 +494,26 @@ class PageRetourner(tk.Frame):
         heading3 = Heading3(self, "Information de l'emprunteur")
         heading3.pack()
 
-        #select borrowing
-        self.id_input = Input(self, "No. d'identifiant : ")
-        self.id_input.pack()
-        
-        self.no_equip_input = Input(self, "No. d'équipement : ")
-        self.no_equip_input.pack()
-
-        heading4 = Heading4(self, "Pret sélectionné ")
-        heading4.pack()
-
-        equip_input = Input(self, "Équipement : ")
-        equip_input.pack()
-        
-        self.borrower_input = Input(self, "Emprunteur : ")
-        self.borrower_input.pack()
-        
-        self.return_date_input = Input(self, "Date de l'emprunt (jj/mm/aa) : ")
-        self.return_date_input.pack()
-
-        heading5 = Heading4(self, "Date du retour")
-        heading5.pack()
-
-        confirm_btn = ConfirmationButton(self, "Confirmer le retour", command=lambda: print("Confirmé"))
+        confirm_btn = ConfirmationButton(self, "Confirmer le retour", command=self.confirmation)
         confirm_btn.pack()
         
-        cancel_btn = CancelButton(self, "Annuler" ,command=lambda: print("Annulé"))
+        cancel_btn = CancelButton(self, "Annuler" ,command=self.cancel)
         cancel_btn.pack()
+    
+    def confirmation(self):
+        self.controller.handle_item_return(PageRetourner.item_id)
+        self.controller.view.show_frame("PageEquipements")
+        self.controller.view.frames["PageEquipements"].update_data()
+
+
+
+
+    def cancel(self):
+        self.controller.view.show_frame("PageEquipements")
+
+
+
+
 
 class PageLogin(tk.Frame):
     #controller: Controller
@@ -614,7 +608,7 @@ class View(tk.Tk):
 
         self.frames = {}
         self.set_frames(PAGES)
-        self.show_frame(PAGES[0].__name__) 
+        self.show_frame("PageLogin") 
         self.show_frame("PageEquipements")
 
     def set_frames(self, frames: tuple[type[tk.Frame], ...]):
