@@ -68,28 +68,10 @@ class Controller:
             "borrower" : ""
         })
 
-
-
-    def submit_ajouter_emprunteur(self, client_names: str, client_id: str, client_status: str) -> tuple[bool, str]:
-        # get entry values
-
-        # name and last name
-        if not self.model.db.clients.exists(client_id):
-            return (False, "UNKNOWN_CLIENT")
-
-        if not self.model.db.clients.fields(client_names):
-            return (False, "EMPTY_CLIENT_FIELD")
-        
-        # matricule
-        if not self.model.db.logs.fields(client_id):
-            return (False, "EMPTY_ID_FIELD")
-        
-        # status
-        if not self.model.db.clients.fields(client_status):
-            return (False, "EMPTY_STATUS_FIELD")
-        
-         # email
-
+    def submit_ajouter_emprunteur(self) -> Table:
+        return self.model.db.logs
+    # à revoir
+      
     def get_emprunteurs_list(self) -> Table:
         return self.model.db.clients
 

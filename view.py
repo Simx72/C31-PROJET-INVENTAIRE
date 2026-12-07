@@ -41,7 +41,6 @@ FRENCH_ERRORS = {
     "UNKNOWN_CLIENT": "L'emprunteur n'a pas été trouvé",
     "ITEM_NOT_AVAILABLE": "L'équipement n'est pas disponible",
     "CLIENT_NOT_ALLOWED": "L'emprunteur ne peut pas emprunter cet équipement",
-    ""
 }
 
 # --------- WIDGETS ---------
@@ -525,8 +524,6 @@ class PageRetourner(tk.Frame):
 
     def cancel(self):
         self.controller.view.show_frame("PageEquipements")
-
-
 
 
 
