@@ -170,7 +170,7 @@ class Input(tk.Frame):
         self.input_entry.grid(row=0, column=1)
 
 class WidgetGoBackButton(tk.Button):
-    def __init__(self, parent: tk.Frame, command: function):
+    def __init__(self, parent: tk.Frame, command):
         tk.Button.__init__(
             self, 
             parent,
