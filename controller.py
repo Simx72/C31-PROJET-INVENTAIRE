@@ -11,7 +11,7 @@ class Controller:
         # Properties definitions
         self.model = Model()
         self.view = View(controller=self)
-        # Start app        
+        # Start app
         self.view.mainloop()
 
     def handle_connection(self, username: str, password: str) -> bool:
@@ -87,6 +87,14 @@ class Controller:
     def get_client_by_id(self, id):
         return self.model.db.clients.get_row_by_uuid(id)
 
+    def get_last_borrow_info_of_item(self, item_id):
+        def emprunt_date(emprunt):
+            return emprunt["date"]
+        emprunts = sorted(self.get_emprunts_list(), key=emprunt_date, reverse=True)
+        if len(emprunts) == 0:
+            return None
+        else:
+            return emprunts[0]
 
 if __name__ == "__main__":
     controller = Controller()
