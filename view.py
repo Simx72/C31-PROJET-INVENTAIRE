@@ -271,6 +271,13 @@ class PageEquipements(tk.Frame):
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
         self.label_titre.pack(pady=(20, 10))
 
+        # Actions
+        self.frame_actions = tk.Frame(self)
+        self.frame_actions.pack()
+        self.filter_borrowed = False
+        self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}", command=self.filter_borrowed_toggle_command)
+        self.action_filter_borrowed_toggle.pack()
+
         #table
         self.table = tk.Frame(self)
         self.table.pack(fill="x")
@@ -278,9 +285,13 @@ class PageEquipements(tk.Frame):
         self.table.columnconfigure(1, pad=40)
         self.table.columnconfigure(2, pad=40)
         self.table.rowconfigure(0, pad=20)
-        
+
         self.update_data()
     
+    def filter_borrowed_toggle_command(self):
+        self.filter_borrowed = not self.filter_borrowed
+        self.update_data()
+
     def clear_table(self):
         # Iterate through every widget inside the frame
         for widget in self.table.winfo_children():
@@ -289,6 +300,10 @@ class PageEquipements(tk.Frame):
     def update_data(self):
         print("Updating data of " + PageEquipements.__name__)
         equipements = self.controller.get_equipements_list()
+        # filters
+        if self.filter_borrowed:
+            equipements = [e for e in equipements if e["available"] == "0"]
+        # update table
         self.clear_table()
         # create headers
         tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=0)
@@ -309,7 +324,6 @@ class PageEquipements(tk.Frame):
             else:
                 tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i+1, column=1)
             
-
             # show borrower
             client_id = emprunteur["borrower"]
             client_name = "x"
