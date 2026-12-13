@@ -286,6 +286,14 @@ class PageEquipements(tk.Frame):
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
         self.label_titre.pack(pady=(20, 10))
 
+        # Actions
+        self.frame_actions = tk.Frame(self)
+        self.frame_actions.pack()
+        self.filter_borrowed = False
+        self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}",
+                                                       command=self.filter_borrowed_toggle_command)
+        self.action_filter_borrowed_toggle.pack()
+
         # table
         self.table = tk.Frame(self)
         self.table.pack(fill="x")
@@ -296,6 +304,10 @@ class PageEquipements(tk.Frame):
 
         self.update_data()
 
+    def filter_borrowed_toggle_command(self):
+        self.filter_borrowed = not self.filter_borrowed
+        self.update_data()
+
     def clear_table(self):
         # Iterate through every widget inside the frame
         for widget in self.table.winfo_children():
@@ -304,12 +316,15 @@ class PageEquipements(tk.Frame):
     def update_data(self):
         print("Updating data of " + PageEquipements.__name__)
         equipements = self.controller.get_equipements_list()
+        # filters
+        if self.filter_borrowed:
+            equipements = [e for e in equipements if e["available"] == "0"]
+        # update table
         self.clear_table()
         # create headers
         tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=0)
         tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold")).grid(row=0, column=1)
         tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold")).grid(row=0, column=2)
-        tk.Label(self.table, text="Date de l'emprunt", font=("Arial", 16, "bold")).grid(row=0, column=3)
         # add rows
         for i, emprunteur in enumerate(equipements):
             uuid = emprunteur["uuid"]
@@ -327,17 +342,17 @@ class PageEquipements(tk.Frame):
                 tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i + 1,
                                                                                                       column=1)
 
-            # show borrower
-            client_id = emprunteur["borrower"]
-            client_name = "x"
-            if client_id != "":
-                client = self.controller.get_client_by_id(client_id)
-                client_name = client["name"]
-                # show date of borrow
-                last_borrow = self.controller.get_last_borrow_info_of_item(uuid)
-                date_text = last_borrow["date"]
-                tk.Label(self.table, text=date_text, font=("Arial", 14)).grid(row=i + 1, column=3)
-            tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
+                # show borrower
+                client_id = emprunteur["borrower"]
+                client_name = "x"
+                if client_id != "":
+                    client = self.controller.get_client_by_id(client_id)
+                    client_name = client["name"]
+                    # show date of borrow
+                    last_borrow = self.controller.get_last_borrow_info_of_item(uuid)
+                    date_text = last_borrow["date"]
+                    tk.Label(self.table, text=date_text, font=("Arial", 14)).grid(row=i + 1, column=3)
+                tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
 
     def make_command_emprunter(self, uuid: str):
         def command():
@@ -588,8 +603,42 @@ class PageAjouterClient(tk.Frame):
         confirm_btn = ConfirmationButton(self, "Ajouter l'emprunteur", command=lambda: print("Confirmé"))
         confirm_btn.pack()
 
-        cancel_btn = CancelButton(self, "Annuler", command=lambda: print("Annulé"))
-        cancel_btn.pack()
+        # Error text
+        self.error_text = tk.StringVar()
+        self.label_error = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.label_error.pack()
+
+    def update_data(self):
+        emprunteurs = self.controller.get_emprunteurs_list()
+        emprunteurs_dict: dict[str, str] = {}
+        for emprunteur in emprunteurs:
+            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")"
+        self.select_borrower.update_data(emprunteurs_dict)
+
+    def annuler(self):
+        self.controller.view.show_frame("PageEmprunteurs")
+        self.error_text.set("")
+
+    def confirmer(self):
+        client_id = self.select_borrower.choice
+        print(f"New borrower ({client_id})")
+        if self.borrower_name_input == "":
+            self.error_text.set("Veuillez entrer votre nom.")
+        elif self.borrower_first_name_input == "":
+            self.error_text.set("Veuillez entrer votre prénom.")
+        elif self.borrower_matricule_input == "":
+            self.error_text.set("Veuillez entrer votre matricule.")
+        elif self.borrower_email_input == "":
+            self.error_text.set("Veuillez entrer votre adresse courriel.")
+        else:
+            ok, err_id = self.controller.submit_ajouter_emprunteur(client_id)
+            if not ok:
+                print(f"Nouveau client ERROR: {err_id}")
+                self.error_text.set(FRENCH_ERRORS[err_id])
+            else:
+                self.error_text.set("")
+                self.controller.view.show_frame("PageEmprunteurs")
+                self.controller.view.frames["PageEmprunteurs"].update_data()
 
 
 class PageLogin(tk.Frame):

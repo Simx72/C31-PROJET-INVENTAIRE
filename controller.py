@@ -2,6 +2,7 @@ from model import Model, Table
 from view import View
 from datetime import datetime
 
+
 class Controller:
     # Properties - hints
     model: Model
@@ -47,7 +48,7 @@ class Controller:
             "date": datetime.now().isoformat(),
             "client_id": client_id,
             "item_id": item_id,
-            "seconds": "" # could be used to set the time that this item will be borrowed for
+            "seconds": ""  # could be used to set the time that this item will be borrowed for
         })
         # set item unavailable
         self.model.db.items.modify_row(item_id, {
@@ -56,7 +57,6 @@ class Controller:
         })
         # all ok
         return (True, "")
-    
 
     def handle_item_return(self, item_id):
         # get item
@@ -66,13 +66,14 @@ class Controller:
         print(f"retour de l'item = {item}")
         self.model.db.items.modify_row(item_id, {
             "available": "1",
-            "borrower" : ""
+            "borrower": ""
         })
 
     def submit_ajouter_emprunteur(self) -> Table:
         return self.model.db.logs
+
     # à revoir
-      
+
     def get_emprunteurs_list(self) -> Table:
         return self.model.db.clients
 
@@ -84,7 +85,7 @@ class Controller:
 
     def get_historique(self) -> Table:
         return self.model.db.logs
-    
+
     def get_client_by_id(self, id):
         return self.model.db.clients.get_row_by_uuid(id)
 
