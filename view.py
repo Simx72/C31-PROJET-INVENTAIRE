@@ -1,3 +1,14 @@
+#######################################
+### NOTE COMMIT 2026-12-13 at 16:XX #######################
+# Added colors
+# Added pageAjouterClient in view (making it possible to go there, logic not done)
+# visual finished (colors)
+# visual background and foreground (intro to Tkinter pdf du prof)
+# Need to put the search bar
+# Still need to center but i'm done for the day
+# Added date in pageEquipements
+
+
 import tkinter as tk
 from tkinter import font as tkfont
 import datetime
@@ -12,6 +23,10 @@ ANALOG1 = "#af07cd"
 ANALOG2 = "#3c48cf"
 TRIAD1 = "#da419d"
 TRIAD2 = "#da7e41"
+# Normal
+BLACK = "#000000"
+WHITE = "#ffffff"
+RED = "#EE1111"
 # Pale
 PRIMARY_PALE = "#eee5f9"  # mauve
 SECONDARY_PALE = "#f2fae6"  # vert
@@ -75,31 +90,27 @@ class CancelButton(tk.Frame):
 # headers--------------
 
 class Heading1(tk.Frame):
-    def __init__(self, parent: tk.Frame, title: str):
-        super().__init__(parent)
+    def __init__(self, parent: tk.Frame, title: str, bg: str = SECONDARY_PALE, fg: str = ANALOG2):
+        super().__init__(parent, bg=bg)
 
         # Main title
-        self.title_label = tk.Label(self, text=title)
+        self.title_label = tk.Label(self, text=title, font=("Arial", 20, "bold"), bg=bg, fg=fg)
         self.title_label.pack()
-
-        # Subtitle
-        self.subtitle_label = tk.Label(self, text="")
-        self.subtitle_label.pack()
 
 
 class Heading2(tk.Frame):
-    def __init__(self, parent: tk.Frame, title: str):
-        super().__init__(parent)
+    def __init__(self, parent: tk.Frame, title: str, bg: str = SECONDARY_PALE, fg: str = ANALOG2):
+        super().__init__(parent, bg=bg)
 
-        self.heading2_label = tk.Label(self, text=title)
+        self.heading2_label = tk.Label(self, text=title, font=("Arial", 11), bg=bg, fg=fg)
         self.heading2_label.pack()
 
 
 class Heading3(tk.Frame):
-    def __init__(self, parent: tk.Frame, title: str):
-        super().__init__(parent)
+    def __init__(self, parent: tk.Frame, title: str, bg: str = SECONDARY_PALE, fg: str = ANALOG2):
+        super().__init__(parent, bg=bg)
 
-        self.heading3_label = tk.Label(self, text=title)
+        self.heading3_label = tk.Label(self, text=title, font=("Arial", 11), bg=bg, fg=fg)
         self.heading3_label.pack()
 
 
@@ -201,10 +212,10 @@ class WidgetGoBackButton(tk.Button):
 
 class PageMenuPrincipal(tk.Frame):
     def __init__(self, parent: tk.Frame, controller):
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=PRIMARY_PALE)
         self.controller = controller
-
-        self.title = tk.Label(self, text="Menu principal")
+                                                        # bg = background (arriere-plan), fg = foreground (premier-plan)
+        self.title = tk.Label(self, text="Menu principal", bg=PRIMARY_PALE, fg=PRIMARY, font=("Arial", 20, "bold"))
         self.title.pack()
 
         page_buttons: dict[str, str] = {
@@ -214,8 +225,9 @@ class PageMenuPrincipal(tk.Frame):
         }
 
         for page_id, page_btn_name in page_buttons.items():
-            btn = tk.Button(self, text=page_btn_name, command=self.make_btn_page_onclick(page_id))
-            btn.pack()
+            btn = tk.Button(self, text=page_btn_name, command=self.make_btn_page_onclick(page_id),
+                            bg=PRIMARY, fg=WHITE, font=("Arial", 12, "bold"), pady=6, padx=14,)
+            btn.pack(pady=6) # spacing between buttons
 
     def make_btn_page_onclick(self, id: str):
         def btn_page_onclick():
@@ -226,7 +238,7 @@ class PageMenuPrincipal(tk.Frame):
 
 class PageEquipements(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
         self.controller = controller
 
         # Widget GoBackButton
@@ -234,29 +246,27 @@ class PageEquipements(tk.Frame):
         self.back_btn.autoplace()
 
         # titre
-        self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
+        self.label_titre = tk.Label(self, text="Gestion des équipements", font=("Arial", 20, "bold"), bg=SECONDARY_PALE, fg=ANALOG2)
         self.label_titre.pack(pady=(20, 10))
 
         # Actions
         # filter
-        self.frame_actions = tk.Frame(self)
+        self.frame_actions = tk.Frame(self, bg=SECONDARY_PALE)
         self.frame_actions.pack()
         self.filter_borrowed = False
-        self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}",
-                                                       command=self.filter_borrowed_toggle_command)
-        self.action_filter_borrowed_toggle.pack(side=tk.LEFT)
+                                                        # intro a Tkinter pdf
+        self.action_filter_borrowed_toggle = tk.Button( self.frame_actions, text=f"Filtrer les emprunteurs {ICON_FILTER}", font=("Arial", 11), command=self.filter_borrowed_toggle_command,
+                                                        bg=TRIAD_PALE, fg=TRIAD2, activebackground=TRIAD2, activeforeground=WHITE)
+        self.action_filter_borrowed_toggle.pack(side=tk.LEFT, padx=4)
 
-        # add equipment
-        self.action_add_equipment = tk.Button(
-            self.frame_actions,
-            text=f"Ajouter équipement {ICON_ADD}",
-            command=lambda: self.controller.view.show_frame("PageAjouterEquipement")
-        )
-        self.action_add_equipment.pack(side=tk.LEFT)
+        # add equipment                       # intro a Tkinter pdf
+        self.action_add_equipment = tk.Button(self.frame_actions, text=f"Ajouter équipement {ICON_ADD}", font=("Arial", 11), command=lambda: self.controller.view.show_frame("PageAjouterEquipement"),
+                                              bg=TRIAD_PALE, fg=TRIAD2, activebackground=TRIAD2, activeforeground=WHITE)
+        self.action_add_equipment.pack(side=tk.LEFT, padx=4)
 
 
         # table
-        self.table = tk.Frame(self)
+        self.table = tk.Frame(self, bg=SECONDARY_PALE)
         self.table.pack(fill="x")
         self.table.columnconfigure(0, pad=40)
         self.table.columnconfigure(1, pad=40)
@@ -283,25 +293,24 @@ class PageEquipements(tk.Frame):
         # update table
         self.clear_table()
         # create headers
-        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=0)
-        tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold")).grid(row=0, column=1)
-        tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold")).grid(row=0, column=2)
+        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=0)
+        tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=1)
+        tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=2)
+        tk.Label(self.table, text="Date de l'emprunt", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0,column=3)
         # add rows
         for i, emprunteur in enumerate(equipements):
             uuid = emprunteur["uuid"]
             name = emprunteur["name"]
             self.table.rowconfigure(i + 1, pad=10)
-            tk.Label(self.table, text=name, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
+            tk.Label(self.table, text=name, font=("Arial", 10, ""), bg=SECONDARY_PALE, fg=BLACK).grid(row=i + 1, column=0)
 
             # if emprunter
             disponible = emprunteur["available"] == "1"
 
             if disponible:
-                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid)).grid(row=i + 1,
-                                                                                                        column=1)
+                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid), bg=SECONDARY, fg=BLACK).grid(row=i + 1, column=1)
             else:
-                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i + 1,
-                                                                                                      column=1)
+                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid), bg=TRIAD_PALE, fg=TRIAD2).grid(row=i + 1, column=1)
 
                 # show borrower
                 client_id = emprunteur["borrower"]
@@ -312,8 +321,8 @@ class PageEquipements(tk.Frame):
                     # show date of borrow
                     last_borrow = self.controller.get_last_borrow_info_of_item(uuid)
                     date_text = last_borrow["date"]
-                    tk.Label(self.table, text=date_text, font=("Arial", 14)).grid(row=i + 1, column=3)
-                tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
+                    tk.Label(self.table, text=date_text, font=("Arial", 14), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=3)
+                tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=2)
 
     def make_command_emprunter(self, uuid: str):
         def command():
@@ -334,7 +343,7 @@ class PageEquipements(tk.Frame):
 
 class PageEmprunteurs(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=PRIMARY_PALE)
         self.controller = controller
 
         # Widget GoBackButton
@@ -342,11 +351,21 @@ class PageEmprunteurs(tk.Frame):
         self.back_btn.autoplace()
 
         # titre
-        self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
+        self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"), bg=PRIMARY_PALE, fg=PRIMARY)
         self.label_titre.pack(pady=(20, 10))
 
+        # Actions
+        # add client
+        self.frame_actions = tk.Frame(self, bg=SECONDARY_PALE)
+        self.frame_actions.pack()
+        self.add_client = False
+                                                        # intro a Tkinter pdf
+        self.action_add_client_toggle = tk.Button( self.frame_actions, text=f"Ajouter un client {ICON_ADD}", font=("Arial", 11), command=lambda: controller.view.show_frame("PageAjouterClient"),
+                                                   bg=PRIMARY, fg=WHITE, activebackground=ANALOG1, activeforeground=WHITE)
+        self.action_add_client_toggle.pack(side=tk.LEFT, padx=4)
+
         # table
-        self.table = tk.Frame(self)
+        self.table = tk.Frame(self, bg=PRIMARY_PALE)
         self.table.pack(fill="x")
         self.table.columnconfigure(0, pad=40)
         self.table.columnconfigure(1, pad=40)
@@ -365,9 +384,9 @@ class PageEmprunteurs(tk.Frame):
         emprunteurs = self.controller.get_emprunteurs_list()
         self.clear_table()
         # create headers
-        tk.Label(self.table, text="UUID", font=("Arial", 16, "bold")).grid(row=0, column=0)
-        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=1)
-        tk.Label(self.table, text="Statut", font=("Arial", 16, "bold")).grid(row=0, column=2)
+        tk.Label(self.table, text="UUID", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=0)
+        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=1)
+        tk.Label(self.table, text="Statut", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=2)
         # add rows
         for i, emprunteur in enumerate(emprunteurs):
             uuid = emprunteur["uuid"]
@@ -375,9 +394,9 @@ class PageEmprunteurs(tk.Frame):
             name = emprunteur["name"]
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
             self.table.rowconfigure(i + 1, pad=10)
-            tk.Label(self.table, text=uuid, font=("Arial", 10, ""), wraplength=120).grid(row=i + 1, column=0)
-            tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
-            tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
+            tk.Label(self.table, text=uuid, font=("Arial", 10, ""), bg=PRIMARY_PALE, fg=BLACK).grid(row=i + 1, column=0)
+            tk.Label(self.table, text=name, font=("Arial", 16, ""), bg=PRIMARY_PALE, fg=BLACK).grid(row=i + 1, column=1)
+            tk.Label(self.table, text=status, font=("Arial", 16, ""), bg=PRIMARY_PALE, fg=ANALOG1).grid(row=i + 1, column=2)
 
 
 class PageEmprunterEquipement(tk.Frame):
@@ -386,20 +405,20 @@ class PageEmprunterEquipement(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         self.controller = controller
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
 
         # Widget GoBackButton
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
         # headings
-        heading1 = Heading1(self, "Gestion des équipements")
+        heading1 = Heading1(self, "Gestion des équipements", bg=SECONDARY_PALE, fg=ANALOG2)
         heading1.pack()
 
-        heading2 = Heading2(self, "Emprunt d'équipement")
+        heading2 = Heading2(self, "Emprunt d'équipement", bg=SECONDARY_PALE, fg=ANALOG2)
         heading2.pack(pady=(0, 10))
 
-        heading3 = Heading3(self, "Choisir l'emprunteur:")
+        heading3 = Heading3(self, "Choisir l'emprunteur:", bg=SECONDARY_PALE, fg=ANALOG2)
         heading3.pack(pady=(0, 4))
 
         # CHOICE OF BORROWER
@@ -418,7 +437,7 @@ class PageEmprunterEquipement(tk.Frame):
 
         # error
         self.error_text = tk.StringVar()
-        self.error_label = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.error_label = tk.Label(self, textvariable=self.error_text, fg=RED, bg=SECONDARY_PALE)
         self.error_label.pack(pady=20)
 
     def update_data(self):
@@ -454,20 +473,20 @@ class PageEmprunterEquipement(tk.Frame):
 class PageAjouterEquipement(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.equip_parent = parent
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
 
         # Widget GoBackButton
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageEquipements"))
         self.back_btn.autoplace()
 
         # titres
-        heading1 = Heading1(self, "Gestion des équipements")
+        heading1 = Heading1(self, "Gestion des équipements", bg=SECONDARY_PALE, fg=ANALOG2)
         heading1.pack()
 
-        heading2 = Heading2(self, "Ajouter un équipement")
+        heading2 = Heading2(self, "Ajouter un équipement", bg=SECONDARY_PALE, fg=ANALOG2)
         heading2.pack()
 
-        heading3 = Heading3(self, "Information de l'équipement")
+        heading3 = Heading3(self, "Information de l'équipement", bg=SECONDARY_PALE, fg=ANALOG2)
         heading3.pack()
 
         # new equip infos
@@ -491,20 +510,20 @@ class PageRetourner(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         self.controller = controller
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
 
         # Widget GoBackButton
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
         # info
-        heading1 = Heading1(self, "Gestion des équipements")
+        heading1 = Heading1(self, "Gestion des équipements", bg=SECONDARY_PALE, fg=ANALOG2)
         heading1.pack()
 
-        heading2 = Heading2(self, "Retour d'équipement")
+        heading2 = Heading2(self, "Retour d'équipement", bg=SECONDARY_PALE, fg=ANALOG2)
         heading2.pack()
 
-        heading3 = Heading3(self, "Information de l'emprunteur")
+        heading3 = Heading3(self, "Information de l'emprunteur", bg=SECONDARY_PALE, fg=ANALOG2)
         heading3.pack()
 
         confirm_btn = ConfirmationButton(self, "Confirmer le retour", command=self.confirmation)
@@ -526,27 +545,30 @@ class PageAjouterClient(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         self.controller = controller
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=PRIMARY_PALE)
 
         # Widget GoBackButton
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
         # title
-        heading1 = Heading1(self, "Ajouter un emprunteur")
+        heading1 = Heading1(self, "Ajouter un emprunteur", bg=PRIMARY_PALE, fg=PRIMARY)
         heading1.pack()
 
-        heading3 = Heading3(self, "Status emprunteur")
+        heading3 = Heading3(self, "Status emprunteur", bg=PRIMARY_PALE, fg=PRIMARY)
         heading3.pack()
 
         # choose status
         status = tk.StringVar(value="Personnel")
+        # to center
+        frame_status = tk.Frame(self, bg=PRIMARY_PALE)
+        frame_status.pack()
         for name in ["Personnel", "Étudiant"]:
-            rb = tk.Radiobutton(self, text=name, variable=status, value=name)
+            rb = tk.Radiobutton(frame_status, text=name, variable=status, value=name, bg=PRIMARY_PALE)
             rb.pack(anchor="w", padx=20)
 
         # information
-        heading2 = Heading2(self, "Information de l'emprunteur")
+        heading2 = Heading2(self, "Information de l'emprunteur", bg=PRIMARY_PALE, fg=PRIMARY)
         heading2.pack()
 
         self.borrower_name_input = Input(self, "Nom : ")
@@ -555,7 +577,7 @@ class PageAjouterClient(tk.Frame):
         self.borrower_first_name_input = Input(self, "Prénom : ")
         self.borrower_first_name_input.pack()
 
-        self.borrower_matricule_input = Input(self, "No. d'identifiant (matricule ou ): ")
+        self.borrower_matricule_input = Input(self, "No. d'identifiant (matricule) : ")
         self.borrower_matricule_input.pack()
 
         self.borrower_email_input = Input(self, "Courriel : ")
@@ -566,7 +588,7 @@ class PageAjouterClient(tk.Frame):
 
         # Error text
         self.error_text = tk.StringVar()
-        self.label_error = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.label_error = tk.Label(self, textvariable=self.error_text, fg=RED, bg=PRIMARY_PALE)
         self.label_error.pack()
 
     def update_data(self):
@@ -605,33 +627,34 @@ class PageAjouterClient(tk.Frame):
 class PageLogin(tk.Frame):
     # controller: Controller
     def __init__(self, parent: tk.Tk, controller):
-        tk.Frame.__init__(self, parent)
+        tk.Frame.__init__(self, parent, bg=PRIMARY_PALE)
         self.controller = controller
 
         # LOGIN
 
         # title
-        self.label_titre = tk.Label(self, text=f"Connexion {ICON_LOCK}", font=("Arial", 16, "bold"))
+        self.label_titre = tk.Label(self, text=f"Connexion {ICON_LOCK}", font=("Arial", 20, "bold"), bg=PRIMARY_PALE, fg=PRIMARY)
         self.label_titre.pack(pady=(0, 15))
 
         # name
-        self.label_name = tk.Label(self, text="Tapez votre nom d'utilisateur")
+        self.label_name = tk.Label(self, text="Tapez votre nom d'utilisateur", bg=PRIMARY_PALE, fg=BLACK)
         self.label_name.pack()
         self.field_name = tk.Entry(self, width=25)
         self.field_name.pack(pady=(0, 8))
 
         # password
-        self.label_password = tk.Label(self, text="Tapez votre mot de passe")
+        self.label_password = tk.Label(self, text="Tapez votre mot de passe", bg=PRIMARY_PALE, fg=BLACK)
         self.label_password.pack()
         self.field_password = tk.Entry(self, width=25, show="*")
         self.field_password.pack(pady=(0, 15))
 
-        self.bouton_connexion = tk.Button(self, text=f"Connexion {ICON_CONTINUE}", command=self.connexion)
+        self.bouton_connexion = tk.Button(self, text=f"Connexion {ICON_CONTINUE}", command=self.connexion,
+            bg=PRIMARY, fg=WHITE, activebackground=ANALOG1, activeforeground=WHITE, padx=5, pady=5, font=("Arial", 12, "bold"))
         self.bouton_connexion.pack(pady=(0, 15))
 
         # Error text
         self.error_text = tk.StringVar()
-        self.label_error = tk.Label(self, textvariable=self.error_text, fg="#EE1111")
+        self.label_error = tk.Label(self, textvariable=self.error_text, fg=RED, bg=PRIMARY_PALE)
         self.label_error.pack()
 
     def connexion(self):
@@ -662,6 +685,7 @@ PAGES: tuple[type[tk.Frame], ...] = (
     PageEmprunteurs,
     PageAjouterEquipement,
     PageEmprunterEquipement,
+    PageAjouterClient,
     PageRetourner
 )
 
