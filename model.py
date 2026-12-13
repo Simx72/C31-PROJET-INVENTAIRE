@@ -186,12 +186,12 @@ class Model():
     db: Db
     def __init__(self):
         self.db = Db()
-        # needed to delete ALL .csv files for it to work, otherwise the code won't execute
+        # needs to delete ALL .csv files for it to work BEFORE EVERY MODIFICATION HERE, otherwise the code won't execute
         # Add admin user if no users
         if len(self.db.users) == 0:
             self.db.users.insert_row({ "username": "admin", "password": "0000" })
         # Add some borrowers/clients if no clients
-        if len(self.db.clients) == 0: # needed to delete .csv files for it to work, otherwise the code won't execute
+        if len(self.db.clients) == 0:
             self.db.clients.insert_row({ "name": "Test Employé", "status": "staff", "banned": "0" })
             self.db.clients.insert_row({ "name": "Test Étudiant",  "status": "student", "banned": "0" })
         # Add some equipements/items if no equipements
