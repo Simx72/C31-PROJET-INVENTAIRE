@@ -211,7 +211,7 @@ class PageMenuPrincipal(tk.Frame):
             "PageEquipements": f"Équipements {ICON_STOCK}",
             "PageHistorique": f"Historique {ICON_HISTORY}",
             "PageEmprunteurs": f"Emprunteurs {ICON_CLIENTS}",
-            "PageLogin": f"Déconnexion {ICON_CANCEL}"
+            "PageLogin": f"Déconnexion {ICON_CANCEL}",
         }
 
         for page_id, page_btn_name in page_buttons.items():
@@ -287,12 +287,22 @@ class PageEquipements(tk.Frame):
         self.label_titre.pack(pady=(20, 10))
 
         # Actions
+        # filter
         self.frame_actions = tk.Frame(self)
         self.frame_actions.pack()
         self.filter_borrowed = False
         self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}",
                                                        command=self.filter_borrowed_toggle_command)
-        self.action_filter_borrowed_toggle.pack()
+        self.action_filter_borrowed_toggle.pack( side=tk.LEFT)
+
+        # add equipment
+        self.action_add_equipment = tk.Button(
+            self.frame_actions,
+            text=f"Ajouter équipement {ICON_FILTER}",
+            command=lambda: self.controller.view.show_frame("PageAjouterEquipement")
+        )
+        self.action_add_equipment.pack(side=tk.LEFT)
+
 
         # table
         self.table = tk.Frame(self)
