@@ -309,6 +309,7 @@ class PageEquipements(tk.Frame):
         tk.Label(self.table, text="Nom", font=("Arial", 16, "bold")).grid(row=0, column=0)
         tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold")).grid(row=0, column=1)
         tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold")).grid(row=0, column=2)
+        tk.Label(self.table, text="Date de l'emprunt", font=("Arial", 16, "bold")).grid(row=0, column=3)
         # add rows
         for i, emprunteur in enumerate(equipements):
             uuid = emprunteur["uuid"]
@@ -332,6 +333,10 @@ class PageEquipements(tk.Frame):
             if client_id != "":
                 client = self.controller.get_client_by_id(client_id)
                 client_name = client["name"]
+                # show date of borrow
+                last_borrow = self.controller.get_last_borrow_info_of_item(uuid)
+                date_text = last_borrow["date"]
+                tk.Label(self.table, text=date_text, font=("Arial", 14)).grid(row=i + 1, column=3)
             tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
 
     def make_command_emprunter(self, uuid: str):
