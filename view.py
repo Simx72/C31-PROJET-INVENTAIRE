@@ -244,7 +244,7 @@ class PageEquipements(tk.Frame):
         self.filter_borrowed = False
         self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}",
                                                        command=self.filter_borrowed_toggle_command)
-        self.action_filter_borrowed_toggle.pack( side=tk.LEFT)
+        self.action_filter_borrowed_toggle.pack(side=tk.LEFT)
 
         # add equipment
         self.action_add_equipment = tk.Button(
