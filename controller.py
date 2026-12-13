@@ -38,6 +38,7 @@ class Controller:
         if not is_item_available:
             return (False, "ITEM_NOT_AVAILABLE")
         # check client is not banned
+        client = self.model.db.clients.get_row_by_uuid(client_id)
         is_client_allowed = client["banned"] == "0"
         if not is_client_allowed:
             return (False, "CLIENT_NOT_ALLOWED")

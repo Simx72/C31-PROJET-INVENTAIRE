@@ -13,9 +13,9 @@ ANALOG2 = "#3c48cf"
 TRIAD1 = "#da419d"
 TRIAD2 = "#da7e41"
 # Pale
-PRIMARY_PALE = "#eee5f9" # mauve
-SECONDARY_PALE = "#f2fae6" # vert
-TRIAD_PALE = "#fdf4e6" # jaune
+PRIMARY_PALE = "#eee5f9"  # mauve
+SECONDARY_PALE = "#f2fae6"  # vert
+TRIAD_PALE = "#fdf4e6"  # jaune
 
 # --------- ICONS -----------
 ICON_GOBACK = "↩"
@@ -43,11 +43,12 @@ FRENCH_ERRORS = {
     "CLIENT_NOT_ALLOWED": "L'emprunteur ne peut pas emprunter cet équipement",
 }
 
+
 # --------- WIDGETS ---------
 
 class ConfirmationButton(tk.Frame):
     # pyrefly: ignore[implicit-any-parameter]
-    def __init__(self, parent: tk.Frame, text: str, command ):
+    def __init__(self, parent: tk.Frame, text: str, command):
         super().__init__(parent)
 
         self.confirm_button = tk.Button(
@@ -57,9 +58,10 @@ class ConfirmationButton(tk.Frame):
         )
         self.confirm_button.pack()
 
+
 class CancelButton(tk.Frame):
     # pyrefly: ignore[implicit-any-parameter]
-    def __init__(self, parent: tk.Frame, text: str, command ):
+    def __init__(self, parent: tk.Frame, text: str, command):
         super().__init__(parent)
 
         self.cancel_button = tk.Button(
@@ -68,6 +70,7 @@ class CancelButton(tk.Frame):
             command=command
         )
         self.cancel_button.pack()
+
 
 # headers--------------
 
@@ -83,12 +86,14 @@ class Heading1(tk.Frame):
         self.subtitle_label = tk.Label(self, text="")
         self.subtitle_label.pack()
 
+
 class Heading2(tk.Frame):
     def __init__(self, parent: tk.Frame, title: str):
         super().__init__(parent)
 
         self.heading2_label = tk.Label(self, text=title)
         self.heading2_label.pack()
+
 
 class Heading3(tk.Frame):
     def __init__(self, parent: tk.Frame, title: str):
@@ -97,12 +102,14 @@ class Heading3(tk.Frame):
         self.heading3_label = tk.Label(self, text=title)
         self.heading3_label.pack()
 
+
 class Heading4(tk.Frame):
     def __init__(self, parent: tk.Frame, title: str):
         super().__init__(parent)
 
         self.heading4_label = tk.Label(self, text=title)
         self.heading4_label.pack()
+
 
 class SearchBar(tk.Frame):
     def __init__(self, parent: tk.Frame):
@@ -123,10 +130,12 @@ class SearchBar(tk.Frame):
         )
         self.search_button.pack()
 
+
 # inputs --------------
 
 class InputSelect(tk.Frame):
     choice: str
+
     def __init__(self, parent: tk.Frame, options: dict[str, str]):
         tk.Frame.__init__(self, parent)
         self.choice = ""
@@ -155,7 +164,9 @@ class InputSelect(tk.Frame):
                 buttons.configure(bg="#ccc")
             # set choice white
             self.buttons[choice].configure(bg="#fff")
+
         return command
+
 
 # ----- inputs 2.0
 
@@ -169,10 +180,11 @@ class Input(tk.Frame):
         self.input_label.grid(row=0, column=0)
         self.input_entry.grid(row=0, column=1)
 
+
 class WidgetGoBackButton(tk.Button):
     def __init__(self, parent: tk.Frame, command):
         tk.Button.__init__(
-            self, 
+            self,
             parent,
             text=ICON_GOBACK,
             command=command,
@@ -180,7 +192,7 @@ class WidgetGoBackButton(tk.Button):
             font=("Arial", 14, "bold"),
             border=2,
         )
-    
+
     def autoplace(self):
         self.place(x=10, y=10, width=50, height=50)
 
@@ -209,7 +221,9 @@ class PageMenuPrincipal(tk.Frame):
     def make_btn_page_onclick(self, id: str):
         def btn_page_onclick():
             self.controller.view.show_frame(id)
+
         return btn_page_onclick
+
 
 class PageHistorique(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -258,6 +272,7 @@ class PageHistorique(tk.Frame):
             tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
             tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
 
+
 class PageEquipements(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
@@ -275,10 +290,11 @@ class PageEquipements(tk.Frame):
         self.frame_actions = tk.Frame(self)
         self.frame_actions.pack()
         self.filter_borrowed = False
-        self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}", command=self.filter_borrowed_toggle_command)
+        self.action_filter_borrowed_toggle = tk.Button(self.frame_actions, text=f"Filter borrowed {ICON_FILTER}",
+                                                       command=self.filter_borrowed_toggle_command)
         self.action_filter_borrowed_toggle.pack()
 
-        #table
+        # table
         self.table = tk.Frame(self)
         self.table.pack(fill="x")
         self.table.columnconfigure(0, pad=40)
@@ -287,7 +303,7 @@ class PageEquipements(tk.Frame):
         self.table.rowconfigure(0, pad=20)
 
         self.update_data()
-    
+
     def filter_borrowed_toggle_command(self):
         self.filter_borrowed = not self.filter_borrowed
         self.update_data()
@@ -320,37 +336,36 @@ class PageEquipements(tk.Frame):
             disponible = emprunteur["available"] == "1"
 
             if disponible:
-                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid)).grid(row=i+1, column=1)
+                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid)).grid(row=i + 1,
+                                                                                                        column=1)
             else:
-                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i+1, column=1)
-            
+                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid)).grid(row=i + 1,
+                                                                                                      column=1)
+
             # show borrower
-            client_id = emprunteur["borrower"]
-            client_name = "x"
-            if client_id != "":
-                client = self.controller.get_client_by_id(client_id)
-                client_name = client["name"]
-            tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
-
-
-
-
-                
-
+            # client_id = emprunteur["borrower"]
+            # client_name = "x"
+            # if client_id != "":
+            #     client = self.controller.get_client_by_id(client_id)
+            #     client_name = client["name"]
+            # tk.Label(self.table, text=client_name, font=("Arial", 14)).grid(row=i + 1, column=2)
 
     def make_command_emprunter(self, uuid: str):
         def command():
             print(f"Start page {PageEmprunterEquipement.__name__} with item id {uuid}")
             PageEmprunterEquipement.item_id = uuid
             self.controller.view.show_frame("PageEmprunterEquipement")
+
         return command
-    
+
     def make_command_retouner(self, uuid: str):
         def command():
             print(f"Start page {PageRetourner.__name__} with item id {uuid}")
             PageRetourner.item_id = uuid
             self.controller.view.show_frame("PageRetourner")
+
         return command
+
 
 class PageEmprunteurs(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -365,16 +380,16 @@ class PageEmprunteurs(tk.Frame):
         self.label_titre = tk.Label(self, text="Liste des emprunteurs enregistrés", font=("Arial", 20, "bold"))
         self.label_titre.pack(pady=(20, 10))
 
-        #table
+        # table
         self.table = tk.Frame(self)
         self.table.pack(fill="x")
         self.table.columnconfigure(0, pad=40)
         self.table.columnconfigure(1, pad=40)
         self.table.columnconfigure(2, pad=40)
         self.table.rowconfigure(0, pad=20)
-        
+
         self.update_data()
-    
+
     def clear_table(self):
         # Iterate through every widget inside the frame
         for widget in self.table.winfo_children():
@@ -399,7 +414,8 @@ class PageEmprunteurs(tk.Frame):
             tk.Label(self.table, text=name, font=("Arial", 16, "")).grid(row=i + 1, column=1)
             tk.Label(self.table, text=status, font=("Arial", 16, "")).grid(row=i + 1, column=2)
 
-class PageEmprunterEquipement (tk.Frame):
+
+class PageEmprunterEquipement(tk.Frame):
     item_id: str = ""
 
     def __init__(self, parent: tk.Tk, controller):
@@ -411,12 +427,12 @@ class PageEmprunterEquipement (tk.Frame):
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
-        #headings
+        # headings
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
 
         heading2 = Heading2(self, "Emprunt d'équipement")
-        heading2.pack(pady=(0,10))
+        heading2.pack(pady=(0, 10))
 
         heading3 = Heading3(self, "Choisir l'emprunteur:")
         heading3.pack(pady=(0, 4))
@@ -429,7 +445,7 @@ class PageEmprunterEquipement (tk.Frame):
         self.select_borrower = InputSelect(self, emprunteurs_dict)
         self.select_borrower.pack(pady=(0, 20))
 
-        confirm_btn = ConfirmationButton(self,"Confirmer l'emprunt", command=lambda: self.confirmer())
+        confirm_btn = ConfirmationButton(self, "Confirmer l'emprunt", command=lambda: self.confirmer())
         confirm_btn.pack()
 
         cancel_btn = CancelButton(self, "Annuler", command=lambda: self.annuler())
@@ -469,7 +485,8 @@ class PageEmprunterEquipement (tk.Frame):
                 self.controller.view.show_frame("PageEquipements")
                 self.controller.view.frames["PageEquipements"].update_data()
 
-class PageAjouterEquipement (tk.Frame):
+
+class PageAjouterEquipement(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.equip_parent = parent
         tk.Frame.__init__(self, parent)
@@ -478,7 +495,7 @@ class PageAjouterEquipement (tk.Frame):
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageEquipements"))
         self.back_btn.autoplace()
 
-        #titres
+        # titres
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
 
@@ -488,7 +505,7 @@ class PageAjouterEquipement (tk.Frame):
         heading3 = Heading3(self, "Information de l'équipement")
         heading3.pack()
 
-        #new equip infos
+        # new equip infos
         self.equip_id_input = Input(self, "Identifiant unique : ")
         self.equip_id_input.pack()
 
@@ -500,9 +517,10 @@ class PageAjouterEquipement (tk.Frame):
 
         confirm_btn = ConfirmationButton(self, "Confirmer l'ajout", command=lambda: print("Confirmé"))
         confirm_btn.pack()
-                
-        cancel_btn = CancelButton(self, "Annuler" ,command=lambda: print("Annulé"))
+
+        cancel_btn = CancelButton(self, "Annuler", command=lambda: print("Annulé"))
         cancel_btn.pack()
+
 
 class PageRetourner(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
@@ -514,8 +532,7 @@ class PageRetourner(tk.Frame):
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
-
-        #info 
+        # info
         heading1 = Heading1(self, "Gestion des équipements")
         heading1.pack()
 
@@ -527,10 +544,10 @@ class PageRetourner(tk.Frame):
 
         confirm_btn = ConfirmationButton(self, "Confirmer le retour", command=self.confirmation)
         confirm_btn.pack()
-        
-        cancel_btn = CancelButton(self, "Annuler" ,command=self.cancel)
+
+        cancel_btn = CancelButton(self, "Annuler", command=self.cancel)
         cancel_btn.pack()
-    
+
     def confirmation(self):
         self.controller.handle_item_return(PageRetourner.item_id)
         self.controller.view.show_frame("PageEquipements")
@@ -540,14 +557,13 @@ class PageRetourner(tk.Frame):
         self.controller.view.show_frame("PageEquipements")
 
 
-
 class PageAjouterClient(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.parent = parent
         self.controller = controller
         tk.Frame.__init__(self, parent)
 
-         # Widget GoBackButton
+        # Widget GoBackButton
         self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
         self.back_btn.autoplace()
 
@@ -555,7 +571,6 @@ class PageAjouterClient(tk.Frame):
         heading1 = Heading1(self, "Ajouter un emprunteur")
         heading1.pack()
 
-        
         heading3 = Heading3(self, "Status emprunteur")
         heading3.pack()
 
@@ -565,7 +580,6 @@ class PageAjouterClient(tk.Frame):
             rb = tk.Radiobutton(self, text=name, variable=status, value=name)
             rb.pack(anchor="w", padx=20)
 
-        
         # information
         heading2 = Heading2(self, "Information de l'emprunteur")
         heading2.pack()
@@ -575,7 +589,6 @@ class PageAjouterClient(tk.Frame):
 
         self.borrower_first_name_input = Input(self, "Prénom : ")
         self.borrower_first_name_input.pack()
-
 
         self.borrower_matricule_input = Input(self, "No. d'identifiant (matricule ou ): ")
         self.borrower_matricule_input.pack()
@@ -623,12 +636,9 @@ class PageAjouterClient(tk.Frame):
                 self.controller.view.show_frame("PageEmprunteurs")
                 self.controller.view.frames["PageEmprunteurs"].update_data()
 
-    
-
-
 
 class PageLogin(tk.Frame):
-    #controller: Controller
+    # controller: Controller
     def __init__(self, parent: tk.Tk, controller):
         tk.Frame.__init__(self, parent)
         self.controller = controller
@@ -660,7 +670,7 @@ class PageLogin(tk.Frame):
         self.label_error.pack()
 
     def connexion(self):
-        #https://www.w3schools.com/python/ref_string_strip.asp
+        # https://www.w3schools.com/python/ref_string_strip.asp
         username = self.field_name.get().strip()
         password = self.field_password.get().strip()
 
@@ -677,6 +687,7 @@ class PageLogin(tk.Frame):
         # remove password regardless
         self.field_password.delete(0, tk.END)
 
+
 # --------- VIEW -----------
 
 PAGES: tuple[type[tk.Frame], ...] = (
@@ -690,13 +701,14 @@ PAGES: tuple[type[tk.Frame], ...] = (
     PageRetourner
 )
 
+
 class View(tk.Tk):
     container: tk.Frame
     frames: dict[str, tk.Frame]
 
     def __init__(self, controller):
         tk.Tk.__init__(self)
-        
+
         self.controller = controller
 
         self.geometry("1200x800")
@@ -720,8 +732,7 @@ class View(tk.Tk):
 
         self.frames = {}
         self.set_frames(PAGES)
-        self.show_frame("PageLogin") 
-        
+        self.show_frame("PageLogin")
 
     def set_frames(self, frames: tuple[type[tk.Frame], ...]):
         for F in frames:
@@ -735,8 +746,6 @@ class View(tk.Tk):
             # will be the one that is visible.
             frame.grid(row=0, column=0, sticky="nsew")
 
-
     def show_frame(self, page_name: str):
         '''Show a frame for the given page name'''
         self.frames[page_name].tkraise()
-    
