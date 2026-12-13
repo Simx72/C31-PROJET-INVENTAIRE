@@ -92,7 +92,13 @@ class Controller:
     def get_last_borrow_info_of_item(self, item_id):
         def emprunt_date(emprunt):
             return emprunt["date"]
-        emprunts = sorted(self.get_emprunts_list(), key=emprunt_date, reverse=True)
+        emprunts = [
+             emprunt
+             for emprunt in self.get_emprunts_list()
+             if emprunt["item_id"] == item_id
+        ]
+        emprunts = sorted(emprunts, key=emprunt_date, reverse=True)
+        # each borrow has to show its on borrow date
         if len(emprunts) == 0:
             return None
         else:

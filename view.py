@@ -408,7 +408,7 @@ class PageEmprunterEquipement(tk.Frame):
         tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
 
         # Widget GoBackButton
-        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageEquipements"))
         self.back_btn.autoplace()
 
         # headings
@@ -425,7 +425,9 @@ class PageEmprunterEquipement(tk.Frame):
         emprunteurs = self.controller.get_emprunteurs_list()
         emprunteurs_dict: dict[str, str] = {}
         for emprunteur in emprunteurs:
-            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")"
+            status = "Personnel" if emprunteur["status"] == "staff" else "Étudiant"
+
+            emprunteurs_dict[emprunteur["uuid"]] = (emprunteur["name"] + " (" + status + ")") 
         self.select_borrower = InputSelect(self, emprunteurs_dict)
         self.select_borrower.pack(pady=(0, 20))
 
@@ -444,7 +446,9 @@ class PageEmprunterEquipement(tk.Frame):
         emprunteurs = self.controller.get_emprunteurs_list()
         emprunteurs_dict: dict[str, str] = {}
         for emprunteur in emprunteurs:
-            emprunteurs_dict[emprunteur["uuid"]] = emprunteur["name"] + " (" + emprunteur["status"] + ")"
+            status = "Personnel" if emprunteur["status"] == "staff" else "Étudiant"
+            
+            emprunteurs_dict[emprunteur["uuid"]] = (emprunteur["name"] + " (" + status + ")") 
         self.select_borrower.update_data(emprunteurs_dict)
 
     def annuler(self):
@@ -502,7 +506,7 @@ class PageAjouterEquipement(tk.Frame):
         confirm_btn = ConfirmationButton(self, "Confirmer l'ajout", command=lambda: print("Confirmé"))
         confirm_btn.pack()
 
-        cancel_btn = CancelButton(self, "Annuler", command=lambda: print("Annulé"))
+        cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("PageEquipements"))
         cancel_btn.pack()
 
 
@@ -513,7 +517,7 @@ class PageRetourner(tk.Frame):
         tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
 
         # Widget GoBackButton
-        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageMenuPrincipal"))
+        self.back_btn = WidgetGoBackButton(self, lambda: controller.view.show_frame("PageEquipements"))
         self.back_btn.autoplace()
 
         # info
