@@ -249,7 +249,7 @@ class PageEquipements(tk.Frame):
         # add equipment
         self.action_add_equipment = tk.Button(
             self.frame_actions,
-            text=f"Ajouter équipement {ICON_FILTER}",
+            text=f"Ajouter équipement {ICON_ADD}",
             command=lambda: self.controller.view.show_frame("PageAjouterEquipement")
         )
         self.action_add_equipment.pack(side=tk.LEFT)
