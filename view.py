@@ -289,7 +289,8 @@ class PageEquipements(tk.Frame):
 
     def update_data(self):
         print("Updating data of " + PageEquipements.__name__)
-        equipements = self.controller.get_equipements_list()
+        equipements = list(self.controller.get_equipements_list())
+        equipements.reverse()
         
         # filters
         if self.filter_borrowed:
@@ -314,6 +315,8 @@ class PageEquipements(tk.Frame):
 
             if disponible:
                 tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid), bg=SECONDARY, fg=BLACK).grid(row=i + 1, column=1)
+                supprimer_btn = ConfirmationButton(self.table, "Supprimer", command=self.make_command_supprimer(uuid))
+                supprimer_btn.grid(row=i + 1, column=4)
             else:
                 tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid), bg=TRIAD_PALE, fg=TRIAD2).grid(row=i + 1, column=1)
 
@@ -328,9 +331,7 @@ class PageEquipements(tk.Frame):
                     date_emprunt = datetime.datetime.fromisoformat(last_borrow["date"])
                     date_text = date_emprunt.strftime("%d/%m/%Y à %H:%M")
                     tk.Label(self.table, text=date_text, font=("Arial", 14), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=3)
-                tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=2)
-                supprimer_btn = ConfirmationButton(self, "Supprimer", command=self.make_command_supprimer(uuid))
-                supprimer_btn.grid(row=i + 1, column=4)
+                    tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=2)
 
 
     def make_command_emprunter(self, uuid: str):
