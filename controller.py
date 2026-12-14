@@ -69,8 +69,23 @@ class Controller:
             "borrower": ""
         })
 
-    def submit_ajouter_emprunteur(self) -> Table:
-        return self.model.db.logs
+    def submit_ajouter_emprunteur(self, name: str, first_name: str, matricule: str, email: str, status: str) -> tuple[bool, str]:
+        name = name.strip()
+        first_name = first_name.strip()
+        matricule = matricule.strip()
+        email = email.strip()
+
+        for client in self.model.db.clients:
+            if client["matricule"] == matricule:
+                return False, "DUPLICATE_MATRICULE"
+
+            if client["email"].lower() == email.lower():
+                return False, "DUPLICATE_EMAIL"
+
+        status_db = "staff" if status == "Personnel" else "student"
+
+        self.model.db.clients.insert_row({"name": name, "first_name": first_name, "matricule": matricule, "email": email, "status": status_db, "banned": "0"})
+        return True, ""
 
     # à revoir
 
@@ -92,7 +107,13 @@ class Controller:
     def get_last_borrow_info_of_item(self, item_id):
         def emprunt_date(emprunt):
             return emprunt["date"]
-        emprunts = sorted(self.get_emprunts_list(), key=emprunt_date, reverse=True)
+        emprunts = [
+             emprunt
+             for emprunt in self.get_emprunts_list()
+             if emprunt["item_id"] == item_id
+        ]
+        emprunts = sorted(emprunts, key=emprunt_date, reverse=True)
+        
         if len(emprunts) == 0:
             return None
         else:
