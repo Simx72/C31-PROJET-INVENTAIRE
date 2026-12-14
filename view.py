@@ -422,16 +422,19 @@ class PageEmprunteurs(tk.Frame):
         # create headers
         tk.Label(self.table, text="UUID", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=0)
         tk.Label(self.table, text="Nom", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=1)
-        tk.Label(self.table, text="Statut", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=2)
+        tk.Label(self.table, text="Email", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=2)
+        tk.Label(self.table, text="Statut", font=("Arial", 16, "bold"), bg=PRIMARY_PALE, fg=ANALOG2).grid(row=0, column=3)
         # add rows
         for i, emprunteur in enumerate(emprunteurs):
             uuid = emprunteur["uuid"]
             nom_complet = emprunteur["first_name"] + " " + emprunteur["name"]
             status = "Étudiant" if emprunteur["status"] == "student" else "Employé"
+            email = emprunteur["email"]
             self.table.rowconfigure(i + 1, pad=10)
             tk.Label(self.table, text=uuid, font=("Arial", 10, ""), bg=PRIMARY_PALE, fg=BLACK).grid(row=i + 1, column=0)
             tk.Label(self.table, text=nom_complet, font=("Arial", 16, ""), bg=PRIMARY_PALE, fg=BLACK).grid(row=i + 1, column=1)
-            tk.Label(self.table, text=status, font=("Arial", 16, ""), bg=PRIMARY_PALE, fg=ANALOG1).grid(row=i + 1, column=2)
+            tk.Label(self.table, text=email, font=("Arial", 16, ""), bg=PRIMARY_PALE, fg=TRIAD2).grid(row=i + 1, column=2)
+            tk.Label(self.table, text=status, font=("Arial", 16, ""), bg=PRIMARY_PALE, fg=ANALOG1).grid(row=i + 1, column=3)
 
 
 class PageEmprunterEquipement(tk.Frame):
