@@ -121,8 +121,6 @@ class Controller:
         self.model.db.items.delete_row(item_uuid)
         return True, "Équipement supprimé"
 
-    # à revoir
-
     def get_emprunteurs_list(self) -> Table:
         return self.model.db.clients
 

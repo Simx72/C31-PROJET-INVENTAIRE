@@ -10,7 +10,6 @@ APP_NAME = "projet-inventaire"
 
 # DB
 
-
 class Table:
     path: Path
     fields: set[str]
@@ -213,14 +212,9 @@ class Model():
     db: Db
     def __init__(self):
         self.db = Db()
-        # needs to delete ALL .csv files for it to work BEFORE EVERY MODIFICATION HERE, otherwise the code won't execute
         # Add admin user if no users
         if len(self.db.users) == 0:
             self.db.users.insert_row({ "username": "admin", "password": "0000" })
-        # Add some borrowers/clients if no clients
-        # if len(self.db.clients) == 0:
-        #    self.db.clients.insert_row({ "name": "Employé", "first_name": "Test", "matricule": "TEST001", "email": "employe@test.com", "status": "staff", "banned": "0" })
-        #    self.db.clients.insert_row({ "name": "Étudiant", "first_name": "Test", "matricule": "TEST002", "email": "etudiant@test.com", "status": "student", "banned": "0"  })
         # Add some equipements/items if no equipements
         if len(self.db.items) == 0:
             self.db.items.insert_row({ "id": "EQ_001", "name": "ordinateur_Acer", "category": "computer", "conditions": "good", "available": "1", "borrower": "" })

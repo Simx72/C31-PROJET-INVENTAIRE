@@ -1,14 +1,3 @@
-#######################################
-### NOTE COMMIT 2026-12-13 at 16:XX #######################
-# Added colors
-# Added pageAjouterClient in view (making it possible to go there, logic not done)
-# visual finished (colors)
-# visual background and foreground (intro to Tkinter pdf du prof)
-# Need to put the search bar
-# Still need to center but i'm done for the day
-# Added date in pageEquipements
-
-
 import tkinter as tk
 from tkinter import font as tkfont
 import datetime
@@ -217,7 +206,6 @@ class PageMenuPrincipal(tk.Frame):
     def __init__(self, parent: tk.Frame, controller):
         tk.Frame.__init__(self, parent, bg=PRIMARY_PALE)
         self.controller = controller
-                                                        # bg = background (arriere-plan), fg = foreground (premier-plan)
         self.title = tk.Label(self, text="Menu principal", bg=PRIMARY_PALE, fg=PRIMARY, font=("Arial", 20, "bold"))
         self.title.pack()
 
