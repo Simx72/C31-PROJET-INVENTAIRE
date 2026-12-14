@@ -69,8 +69,23 @@ class Controller:
             "borrower": ""
         })
 
-    def submit_ajouter_emprunteur(self) -> Table:
-        return self.model.db.logs
+    def submit_ajouter_emprunteur(self, name: str, first_name: str, matricule: str, email: str, status: str) -> tuple[bool, str]:
+        name = name.strip()
+        first_name = first_name.strip()
+        matricule = matricule.strip()
+        email = email.strip()
+
+        for client in self.model.db.clients:
+            if client["matricule"] == matricule:
+                return False, "DUPLICATE_MATRICULE"
+
+            if client["email"].lower() == email.lower():
+                return False, "DUPLICATE_EMAIL"
+
+        status_db = "staff" if status == "Personnel" else "student"
+
+        self.model.db.clients.insert_row({"name": name, "first_name": first_name, "matricule": matricule, "email": email, "status": status_db, "banned": "0"})
+        return True, ""
 
     # à revoir
 

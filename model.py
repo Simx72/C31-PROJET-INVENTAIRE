@@ -149,16 +149,25 @@ class Db:
         })
         self.clients = Table(datadir, "clients.csv", {
             "name",
+            "first_name",
+            "matricule",
+            "email",
             "status", # "staff" or "student"
             "banned"  # "1" or "0"
         })
 
         clients_modifies = False
         for client in self.clients.get_all_rows():
-            if "banned" not in client or client["banned"] is None:
-                client["banned"] = 0;
-                clients_modifies = True
-
+            valeurs_par_defaut = {
+                "first_name": "",
+                "matricule": "",
+                "email": "",
+                "banned": "0"
+            }
+            for champ, valeur in valeurs_par_defaut.items():
+                if champ not in client or client[champ] is None:
+                    client[champ] = valeur 
+                    clients_modifies = True
 
         if clients_modifies:
             self.clients.write_to_file()
@@ -202,8 +211,8 @@ class Model():
             self.db.users.insert_row({ "username": "admin", "password": "0000" })
         # Add some borrowers/clients if no clients
         if len(self.db.clients) == 0:
-           self.db.clients.insert_row({ "name": "Test Employé", "status": "staff", "banned": "0" })
-           self.db.clients.insert_row({ "name": "Test Étudiant", "status": "student", "banned": "0" })
+           self.db.clients.insert_row({ "name": "Employé", "first_name": "Test", "matricule": "TEST001", "email": "employe@test.com", "status": "staff", "banned": "0" })
+           self.db.clients.insert_row({ "name": "Étudiant", "first_name": "Test", "matricule": "TEST002", "email": "etudiant@test.com", "status": "student", "banned": "0"  })
         # Add some equipements/items if no equipements
         if len(self.db.items) == 0:
             self.db.items.insert_row({ "id": "EQ_001", "name": "ordinateur_Acer", "category": "computer", "conditions": "good", "available": "1", "borrower": "" })
