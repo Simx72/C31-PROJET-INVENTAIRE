@@ -268,13 +268,29 @@ class PageEquipements(tk.Frame):
         self.action_add_equipment.pack(side=tk.LEFT, padx=4)
 
 
+        # SCROLL BEHAVIOUR
+        # create canvas
+        self.canvas_for_scroll = tk.Canvas(self, width=250, height=300, bg=SECONDARY_PALE)
+        self.canvas_for_scroll.pack(side="left", fill="both", expand=True)
+        # create scrollbar
+        scrollbar = tk.Scrollbar(self, orient="vertical", command=self.canvas_for_scroll.yview)
+        scrollbar.pack(side="right", fill="y")
+        # configure
+        self.canvas_for_scroll.configure(yscrollcommand=scrollbar.set)
+
         # table
-        self.table = tk.Frame(self, bg=SECONDARY_PALE)
+        self.table = tk.Frame(self.canvas_for_scroll, bg=SECONDARY_PALE)
         self.table.pack(fill="x")
         self.table.columnconfigure(0, pad=40)
         self.table.columnconfigure(1, pad=40)
         self.table.columnconfigure(2, pad=40)
         self.table.rowconfigure(0, pad=20)
+        self.canvas_for_scroll.create_window((0, 0), window=self.table, anchor="nw")
+
+        self.table.bind(
+            "<Configure>",
+            lambda e: self.canvas_for_scroll.configure(scrollregion=self.canvas_for_scroll.bbox("all"))
+        )
 
         self.update_data()
 
