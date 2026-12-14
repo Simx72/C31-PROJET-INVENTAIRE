@@ -87,6 +87,40 @@ class Controller:
         self.model.db.clients.insert_row({"name": name, "first_name": first_name, "matricule": matricule, "email": email, "status": status_db, "banned": "0"})
         return True, ""
 
+
+    def submit_ajouter_equipement(self, equip_id, name, category):
+        equip_id = equip_id.strip()
+        name = name.strip()
+        category = category.strip()
+
+        if not equip_id or not name or not category:
+            return False, "Veuillez remplir tous les chaamps"
+        # if the id exists
+        if self.model.db.items.get_row_by("id", equip_id):
+            return False, "Cet ID existe déja."
+
+        self.model.db.items.insert_row({
+            "id": equip_id,
+            "name": name,
+            "category": category,
+            "conditions": "good",
+            "available": "1",
+            "borrower": ""
+        })
+
+        return True, "Equipement ajouté avec succès."
+
+
+    def remove_equipement(self, item_uuid):
+        if not self.model.db.items.exists(item_uuid):
+            return False, "Équipement introuvable"
+        item = self.model.db.items.get_row_by_uuid(item_uuid)
+
+        if item["available"] != "1":
+            return False, "Impossible de supprimer un équipement emprunté"
+        self.model.db.items.delete_row(item_uuid)
+        return True, "Équipement supprimé"
+
     # à revoir
 
     def get_emprunteurs_list(self) -> Table:
@@ -118,6 +152,6 @@ class Controller:
             return None
         else:
             return emprunts[0]
-
+ 
 if __name__ == "__main__":
     controller = Controller()
