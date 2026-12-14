@@ -314,27 +314,30 @@ class PageEquipements(tk.Frame):
         # update table
         self.clear_table()
         # create headers
-        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=0)
-        tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=1)
-        tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=2)
-        tk.Label(self.table, text="Date de l'emprunt", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0,column=3)
+        tk.Label(self.table, text="ID", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=0)
+        tk.Label(self.table, text="Nom", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=1)
+        tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=2)
+        tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=3)
+        tk.Label(self.table, text="Date de l'emprunt", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0,column=4)
 
         # add rows
         for i, emprunteur in enumerate(equipements):
             uuid = emprunteur["uuid"]
+            item_id = emprunteur["id"]
             name = emprunteur["name"]
             self.table.rowconfigure(i + 1, pad=10)
-            tk.Label(self.table, text=name, font=("Arial", 10, ""), bg=SECONDARY_PALE, fg=BLACK).grid(row=i + 1, column=0)
+            tk.Label(self.table, text=item_id, font=("Arial", 10, ""), bg=SECONDARY_PALE, fg=BLACK).grid(row=i + 1, column=0)
+            tk.Label(self.table, text=name, font=("Arial", 12, ""), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=1)
 
             # if emprunter
             disponible = emprunteur["available"] == "1"
 
             if disponible:
-                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid), bg=SECONDARY, fg=BLACK).grid(row=i + 1, column=1)
+                tk.Button(self.table, text="Emprunter", command=self.make_command_emprunter(uuid), bg=SECONDARY, fg=BLACK).grid(row=i + 1, column=2)
                 supprimer_btn = ConfirmationButton(self.table, "Supprimer", command=self.make_command_supprimer(uuid))
-                supprimer_btn.grid(row=i + 1, column=4)
+                supprimer_btn.grid(row=i + 1, column=5)
             else:
-                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid), bg=TRIAD_PALE, fg=TRIAD2).grid(row=i + 1, column=1)
+                tk.Button(self.table, text="Retouner", command=self.make_command_retouner(uuid), bg=TRIAD_PALE, fg=TRIAD2).grid(row=i + 1, column=2)
 
                 # show borrower
                 client_id = emprunteur["borrower"]
@@ -346,8 +349,8 @@ class PageEquipements(tk.Frame):
                     last_borrow = self.controller.get_last_borrow_info_of_item(uuid)
                     date_emprunt = datetime.datetime.fromisoformat(last_borrow["date"])
                     date_text = date_emprunt.strftime("%d/%m/%Y à %H:%M")
-                    tk.Label(self.table, text=date_text, font=("Arial", 14), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=3)
-                    tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=2)
+                    tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=3)
+                    tk.Label(self.table, text=date_text, font=("Arial", 14), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=4)
 
 
     def make_command_emprunter(self, uuid: str):
