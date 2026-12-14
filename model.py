@@ -1,9 +1,9 @@
 from pathlib import Path
 from uuid import UUID, uuid4
+from uuid import UUID
 from typing import Generator, Any
 import csv
 import sys
-
 
 # config var
 APP_NAME = "projet-inventaire"
@@ -62,6 +62,14 @@ class Table:
             record[key] = value
         self.write_to_file()
         return True
+
+    def delete_row(self, uuid):
+        uuid = UUID(str(uuid))
+        if uuid in self.rows:
+            del self.rows[uuid]
+            self.write_to_file()
+            return True
+        return False
 
     def get_row_by_uuid(self, uuid: str) -> dict[str, str]:
         self.read_from_file()

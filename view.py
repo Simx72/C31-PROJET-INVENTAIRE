@@ -290,6 +290,7 @@ class PageEquipements(tk.Frame):
     def update_data(self):
         print("Updating data of " + PageEquipements.__name__)
         equipements = self.controller.get_equipements_list()
+        
         # filters
         if self.filter_borrowed:
             equipements = [e for e in equipements if e["available"] == "0"]
@@ -300,6 +301,7 @@ class PageEquipements(tk.Frame):
         tk.Label(self.table, text="Emprunter", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=1)
         tk.Label(self.table, text="Emprunteur", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0, column=2)
         tk.Label(self.table, text="Date de l'emprunt", font=("Arial", 16, "bold"), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=0,column=3)
+
         # add rows
         for i, emprunteur in enumerate(equipements):
             uuid = emprunteur["uuid"]
@@ -327,6 +329,9 @@ class PageEquipements(tk.Frame):
                     date_text = date_emprunt.strftime("%d/%m/%Y à %H:%M")
                     tk.Label(self.table, text=date_text, font=("Arial", 14), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=3)
                 tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=2)
+                supprimer_btn = ConfirmationButton(self, "Supprimer", command=self.make_command_supprimer(uuid))
+                supprimer_btn.grid(row=i + 1, column=4)
+
 
     def make_command_emprunter(self, uuid: str):
         def command():
@@ -343,6 +348,16 @@ class PageEquipements(tk.Frame):
             self.controller.view.show_frame("PageRetourner")
 
         return command
+
+    def make_command_supprimer(self, item_uuid):
+        def supprimer():
+            success, message = self.controller.remove_equipement(item_uuid)
+            print(message)
+
+            if success:
+                self.update_data()
+
+        return supprimer
 
 
 class PageEmprunteurs(tk.Frame):
@@ -482,6 +497,7 @@ class PageEmprunterEquipement(tk.Frame):
 class PageAjouterEquipement(tk.Frame):
     def __init__(self, parent: tk.Tk, controller):
         self.equip_parent = parent
+        self.controller = controller
         tk.Frame.__init__(self, parent, bg=SECONDARY_PALE)
 
         # Widget GoBackButton
@@ -508,11 +524,22 @@ class PageAjouterEquipement(tk.Frame):
         self.category_input = Input(self, "Catégorie : ")
         self.category_input.pack()
 
-        confirm_btn = ConfirmationButton(self, "Confirmer l'ajout", command=lambda: print("Confirmé"))
+        confirm_btn = ConfirmationButton(self, "Confirmer l'ajout", command=self.confirmer)
         confirm_btn.pack()
 
         cancel_btn = CancelButton(self, "Annuler", command=lambda: controller.view.show_frame("PageEquipements"))
         cancel_btn.pack()
+
+    def confirmer(self):
+        equip_id = self.equip_id_input.input_entry.get().strip()
+        equip_name = self.equip_name_input.input_entry.get().strip()
+        category = self.category_input.input_entry.get().strip()
+
+        success, message = self.controller.submit_ajouter_equipement(equip_id, equip_name, category)
+
+        print(message)
+        if success:
+            self.controller.view.show_frame("PageEquipements")
 
 
 class PageRetourner(tk.Frame):
