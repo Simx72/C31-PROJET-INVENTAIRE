@@ -320,7 +320,8 @@ class PageEquipements(tk.Frame):
                     client_name = client["name"]
                     # show date of borrow
                     last_borrow = self.controller.get_last_borrow_info_of_item(uuid)
-                    date_text = last_borrow["date"]
+                    date_emprunt = datetime.datetime.fromisoformat(last_borrow["date"])
+                    date_text = date_emprunt.strftime("%d/%m/%Y à %H:%M")
                     tk.Label(self.table, text=date_text, font=("Arial", 14), bg=SECONDARY_PALE, fg=ANALOG2).grid(row=i + 1, column=3)
                 tk.Label(self.table, text=client_name, font=("Arial", 14), bg=SECONDARY_PALE, fg=TRIAD1).grid(row=i + 1, column=2)
 

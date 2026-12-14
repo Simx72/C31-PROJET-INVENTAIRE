@@ -98,7 +98,7 @@ class Controller:
              if emprunt["item_id"] == item_id
         ]
         emprunts = sorted(emprunts, key=emprunt_date, reverse=True)
-        # each borrow has to show its on borrow date
+        
         if len(emprunts) == 0:
             return None
         else:
